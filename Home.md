@@ -1,6 +1,22 @@
 Welcome to the opensnitch wiki!
 
-### Installation: TL;DR
+### Installation using DEB packages
+Deb packages will be generated and uploaded with almost each release, to ease the installation process.
+
+You can download them from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
+
+**Compatibility of these packages:**
+ * Daemon (v1.0.0-rc2):
+   - Debian >= 8
+   - LinuxMint >= 18
+   - Ubuntu >= 16 (works also on 14.04, but it lacks upstart service file. dpkg must be at least .1.17.x)
+ * UI (v1.0.0-rc2):
+   - Debian >= 10
+   - Ubuntu >= 19.x
+
+Note: You can install the UI from the sources, using pip3, and it'll work in some more distributions. Not in Fedora <= 29 due to lack of PyQt5 libraries.
+
+### Installation from sources
 
 Make sure you have a correctly configured **Go >= 1.8** environment, that the `$GOPATH` environment variable is defined and then:
 
@@ -39,6 +55,8 @@ You can then install it as a systemd service by doing:
     sudo make install
 
 The new `opensnitchd` service will log to `/var/log/opensnitchd.log`, save the rules inside `/etc/opensnitchd/rules` and connect to the default UI service socket `unix:///tmp/osui.sock`.
+
+As of v1.0.0-rc2 version, it has been tested on Debian >= 8, Ubuntu >= 14, Fedora >= 23 and OpenSuse 15.
 
 ### UI
 
