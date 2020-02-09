@@ -30,8 +30,8 @@ cd $GOPATH/src/github.com/golang/dep
 export PATH=$PATH:$GOPATH/bin
 python3 -m pip install --user grpcio-tools
 # clone the repository (ignore the message about no Go files being found)
-go get github.com/evilsocket/opensnitch
-cd $GOPATH/src/github.com/evilsocket/opensnitch
+go get github.com/gustavo-iniguez-goya/opensnitch
+cd $GOPATH/src/github.com/gustavo-iniguez-goya/opensnitch
 # compile && install
 make
 sudo make install
@@ -60,7 +60,7 @@ As of v1.0.0-rc2 version, it has been tested on Debian >= 8, Ubuntu >= 14, Fedor
 
 ### UI
 
-The user interface is a Python 3 software running as a `gRPC` server on a unix socket, to order to install its dependencies:
+The user interface is a Python 3 software running as a `gRPC` server on a unix socket, in order to install its dependencies type the following:
 
     cd ui
     sudo pip3 install -r requirements.txt
