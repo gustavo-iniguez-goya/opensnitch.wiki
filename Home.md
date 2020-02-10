@@ -41,7 +41,7 @@ sudo service opensnitchd start
 opensnitch-ui
 ```
 
-### Daemon
+**Daemon**
 
 The `daemon` is implemented in Go and needs to run as root in order to interact with the Netfilter packet queue, edit 
 iptables rules and so on, in order to compile it you will need to install the `protobuf-compiler`, `libpcap-dev` and `libnetfilter-queue-dev`
@@ -58,7 +58,7 @@ The new `opensnitchd` service will log to `/var/log/opensnitchd.log`, save the r
 
 As of v1.0.0-rc2 version, it has been tested on Debian >= 8, Ubuntu >= 14, Fedora >= 23 and OpenSuse 15.
 
-### UI
+**UI**
 
 The user interface is a Python 3 software running as a `gRPC` server on a unix socket, in order to install its dependencies type the following:
 
