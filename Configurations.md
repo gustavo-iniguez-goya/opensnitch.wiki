@@ -3,9 +3,9 @@ Some default working options can be customized in the file _/etc/opensnitchd/def
 
 `{"default_action": "deny", "default_duration": "once", "intercept_unknown": true}`
 
- * default_action: allow|deny
- * default_duration: once|always|until restart|30s|5m|15m|30m|1h
- * intercept_unknown: true|false
+ * default_action: allow | deny
+ * default_duration: once | always | until restart | 30s | 5m | 15m | 30m | 1h
+ * intercept_unknown: true | false
    - Block or allow connections whose process path has not been found.
 
 ### GUI configuration
@@ -17,6 +17,7 @@ The prompt dialog default options can also be customized editing the file _$HOME
 
 `{"default_timeout": 15, "default_action": "deny", "default_duration": "once"}`
 
+**NOTE:** starting from v1.0.0-rc3, this file (_$HOME/.opensnitch/ui-config.json_) is no longer used or created.
 
 ### Rules
 
