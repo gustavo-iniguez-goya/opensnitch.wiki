@@ -1,17 +1,25 @@
 ### Daemon configuration
 Some default working options can be customized in the file _/etc/opensnitchd/default-config.json_:
 
-`{"default_action": "deny", "default_duration": "once", "intercept_unknown": true}`
+```
+{
+  "default_action":    "deny",
+  "default_duration":  "once",
+  "intercept_unknown":  true
+}
+```
 
  * default_action: allow | deny
  * default_duration: once | always | until restart | 30s | 5m | 15m | 30m | 1h
  * intercept_unknown: true | false
    - Block or allow connections whose process path has not been found.
 
+If you change the configuration or the rules under _/etc/opensnitchd/_, they'll be reloaded. No restart is needed.
+
 ### GUI configuration
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
 
-It is saved under $HOME/.config/opensnitch/settings.conf, and it's handled by the GUI.
+It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by the GUI.
 
 The prompt dialog default options can also be customized editing the file _$HOME/.opensnitch/ui-config.json_:
 
