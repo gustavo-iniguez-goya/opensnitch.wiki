@@ -6,13 +6,14 @@ Deb packages will be generated and uploaded with almost each release, to ease th
 You can download them from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
 
 **Compatibility of these packages:**
- * Daemon (v1.0.0-rc2):
+ * Daemon (v1.0.0-rc3):
    - Debian >= 8
    - LinuxMint >= 18
-   - Ubuntu >= 16 (works also on 14.04, but it lacks upstart service file. dpkg must be at least .1.17.x)
- * UI (v1.0.0-rc2):
+   - Ubuntu >= 16 (works also on 14.04, but it lacks upstart service file. **dpkg must be at least .1.17.x**)
+ * UI (v1.0.0-rc4):
    - Debian >= 10
-   - Ubuntu >= 19.x
+   - Ubuntu >= 16.x
+   - LinuxMint >= 18
 
 Note: You can install the UI from the sources, using pip3, and it'll work in some more distributions. Not in Fedora <= 29 due to lack of PyQt5 libraries.
 
