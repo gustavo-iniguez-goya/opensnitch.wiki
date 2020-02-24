@@ -6,6 +6,10 @@ On gnome-shell3, the systray icon doesn't show up. Some recommend install gnome-
 
 If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
 
+**UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
+
+Not solution and not workaround for now.
+
 ### FAQs
 
 
