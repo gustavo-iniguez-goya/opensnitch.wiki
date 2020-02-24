@@ -1,4 +1,12 @@
-### FAQs and common errors
+### Known problems
+
+**OpenSnitch icon doesn't show up on gnome-shell**
+
+On gnome-shell3, the systray icon doesn't show up. Some recommend install gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
+
+If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
+
+### FAQs
 
 
 **OpenSnitch displays too many dialogs to allow/deny connections**
