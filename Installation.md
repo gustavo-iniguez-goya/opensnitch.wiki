@@ -98,7 +98,7 @@ This will install the `opensnitch-ui` command on your system (you can auto start
 
 ### Cross compiling the daemon for other architectures (arm)
 
-The following steps are for compile OpenSnitch in Debian testing for arm.
+The following steps are for compile OpenSnitch on _Debian testing_ for arm. You may run into incompabilities on other distros (like Debian sid).
 
 ```
 $ sudo dpkg --add-architecture armhf
