@@ -1,36 +1,17 @@
 ### Known problems
 
-**OpenSnitch icon doesn't show up on gnome-shell**
+* **OpenSnitch icon doesn't show up on gnome-shell**
 
 On gnome-shell3, the systray icon doesn't show up. Some recommend install gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
 
 If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
 
-**UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
+* **UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
 
 Not solution and not workaround for now.
 
-### FAQs
 
-
-**OpenSnitch displays too many dialogs to allow/deny connections**
-
-Yes, it does. But only the first time it is used. Once you configure which processes/connections you want to allow/deny, you won't notice that it's running. Really.
-
-In the future, maybe we add an option to queue events, and allow/deny them from the GUI applying th default configured action until further interaction from the user.
-
-
-**Why Qt and not GTK?**
-
-I tried, but for very fast updates it failed bad on my configuration (failed bad = SIGSEGV), moreover I find Qt5 layout system superior and easier to use.
-
-
-**Why gRPC and not DBUS?**
-
-The UI service is able to use a TCP listener instead of a UNIX socket, that means the UI service itself can be executed on any operating system, while receiving messages from a single local daemon instance or multiple instances from remote computers in the network, therefore DBUS would have made the protocol and logic uselessly GNU/Linux specific.
-
-
-**opensnitchd does not start || opensnitchd service do not start**
+* **opensnitchd does not start || opensnitchd service do not start**
 
 A common error you may encounter (in the original repo):
 
@@ -59,6 +40,28 @@ Quoting anreiple in issue n.235:
 
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
 
+
+***
+
+
+### FAQs
+
+
+**OpenSnitch displays too many dialogs to allow/deny connections**
+
+Yes, it does. But only the first time it is used. Once you configure which processes/connections you want to allow/deny, you won't notice that it's running. Really.
+
+In the future, maybe we add an option to queue events, and allow/deny them from the GUI applying th default configured action until further interaction from the user.
+
+
+**Why Qt and not GTK?**
+
+I tried, but for very fast updates it failed bad on my configuration (failed bad = SIGSEGV), moreover I find Qt5 layout system superior and easier to use.
+
+
+**Why gRPC and not DBUS?**
+
+The UI service is able to use a TCP listener instead of a UNIX socket, that means the UI service itself can be executed on any operating system, while receiving messages from a single local daemon instance or multiple instances from remote computers in the network, therefore DBUS would have made the protocol and logic uselessly GNU/Linux specific.
 
 **Which connections does OpenSnitch intercept?**
 
