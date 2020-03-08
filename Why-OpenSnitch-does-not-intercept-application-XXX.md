@@ -1,12 +1,12 @@
-In order to intercept an application (i.e.: display what application is trying to open a connection), we need 4 things:
+In order to know what process opened a particular connection, we need at least 4 things:
 
 1. Intercept the connection using iptables and redirect it to us.
 
 2. Find the socket inode of the connection (sockfs):
 
-   2.1 Using netlink
+   2.1 Using ProcFS
 
-   2.2 or using procfs
+   2.2 or using netlink
 
 3. Find the PID of the connection:
 
@@ -32,20 +32,9 @@ When a new connection is opened, 5 steps happen in the system (well, many more, 
 4. The connection travels through iptables.
 5. The connection leaves the system.
 
-By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the PID of the process who created it, thus we can't show the user the name of the process who created the connection.
+By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode and nor the PID of the process who created it, thus we can't show the user the name of the process who created the connection.
 
-iptables does not provide out of the box the PID of a connection, only the source and destination port/ip and optionally the UID/GID who created it. And that's why we need to find it out using different mechanisms.
-
-sock_alloc() is a kernel function to alloc a socket inode when a new socket is created, and as you can see, there's no PID information added:
-```
-        inode->i_ino = get_next_ino();
-	inode->i_mode = S_IFSOCK | S_IRWXUGO;
-	inode->i_uid = current_fsuid();
-	inode->i_gid = current_fsgid();
-	inode->i_op = &sockfs_inode_ops;
-```
-
-
+That's why we need to find it out using different mechanisms (asking the kernel via netlink, parsing /proc, ebpf...).
 
 On the other hand, the path a new connection follows when it's created by a local process is as follow:
 
@@ -59,15 +48,131 @@ By using iptables, we can intercept the outgoing connection and redirect it to a
 
 In this case we only redirect NEW connections in the _mangle_ table. That means that we can access and use the information of connections statuses provided by the conntrack kernel module. [1]
 
-nanoseconds prior to this point, a socket has been created by a local process, but it may be too late to get the socket inode (if it's written to disk at all) or the application can bypass that rule by crafting an special packet with an invalid state.
+nanoseconds prior to this point, a socket has been created by a local process, but it may be too late to get the socket inode (if it's written to disk at all) or the application can bypass that rule by crafting a special packet with an invalid state.
 
 One thing you can play with is, to add a rule to intercept connections in the RAW table:
 > iptables -t raw -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass
 
-Notice that at this point of the path, we can't know if a connection is new, established or invalid, so every packet is forwarded to opensnitch. That means that the performance may be degraded, using too much CPU. 
+Notice that at this point of the path, we can't know if a connection is NEW, ESTABLISHED or INVALID, so every packet is forwarded to opensnitch. That means that the performance may be degraded, using too much CPU. 
 
 But on the other hand, we're intercepting connections faster and earlier than on the MANGLE table, so maybe we can get processes faster and not miss them.
-.
+
+#
+### 2. Find the socket inode of the connection (sockfs)
+
+So, in order to identify a connection we need an Inode. Basically because there's no way to get the PID directly. If you realize, we're going backwards, undoing what the kernel did (sys_socket() -> sock_create() -> sock_alloc() -> sock_alloc_inode() -> <iptables>).
+
+What we know at this point?
+
+Socket Inodes are written to /proc/<PID>/fd/. The files written there are symlinks (not exactly, but neverminds now), and points to the type of object it points to, for example:
+```
+$ ls -l /proc/1/fd/99
+lrwx------. 1 root root 64 mar  8 16:37 99 -> 'socket:[18403475]'
+```
+As we see, the link is a socket, and the number is the inode. We can search /proc/net/ to try to know to what connection is linked to:
+```
+$ grep 18403475 /proc/net/*
+/proc/net/unix:ffff9a16790e1800: 00000003 00000000 00000000 0001 03 18403475 /run/systemd/journal/stdout
+```
+
+In this case, it's a UNIX socket, and the connection in this case is a Path to a file in the filesystem (/run/systemd/journal/stdout)
+
+
+
+So knowing that we can parse /proc/net for connections and inodes, when a new connection is redirected to us, we can search for it in /proc/net/ because we know the source port, source IP, destination port and destination IP.
+```
+$ cat /proc/net/tcp
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
+   0: 0100007F:13AD 00000000:0000 0A 00000000:00000000 00:00000000 00000000  1000        0 18083222 1 ffff9a1677a8cec0 100 0 0 10 0
+```
+
+Parsing /proc is easy and very straightforward. But it has its caveats, specially with UDP connections. In many ocassions, when you parse /proc/net/udp the connection is already gone.
+
+So, what can we do? We can use netlink and sock_diag.
+
+What is netlink? from [man 7 netlink](http://man7.org/linux/man-pages/man7/netlink.7.html):
+> Netlink is used to transfer information between the kernel and user-space processes.
+
+What is sock_diag? from [man sock_diag](http://man7.org/linux/man-pages/man7/sock_diag.7.html):
+>        The sock_diag netlink subsystem provides a mechanism for obtaining
+>        information about sockets of various address families from the
+>        kernel.  This subsystem can be used to obtain information about
+>        individual sockets or request a list of sockets.
+
+>        In the request, the caller can specify additional information it
+>        would like to obtain about the socket, for example, memory
+>        information or information specific to the address family.
+
+When we ask the kernel for a specific socket, it responds with a struct with the following fields:
+```
+           struct inet_diag_msg {
+               __u8    idiag_family;
+               __u8    idiag_state;
+               __u8    idiag_timer;
+               __u8    idiag_retrans;
+
+               struct inet_diag_sockid id;
+
+               __u32   idiag_expires;
+               __u32   idiag_rqueue;
+               __u32   idiag_wqueue;
+               __u32   idiag_uid;
+               __u32   idiag_inode;
+           };
+```
+
+So there it is, the inode. Now that we have the inode, let's find the PID.
+
+
+# 
+### 3. Find the PID of the connection
+
+
+Once we find the Inode, the next thing is to search for it under /proc, looking for it under every pid directory. pseudocode:
+```
+for pid in $(ls /proc)
+do
+  ls -l /proc/$pid/fd/ | grep 27449873
+  if [ $? -eq 0 ]; then
+    echo "found: $(cat /proc/$pid/cmdline)"
+    break
+  fi
+done
+```
+```
+lrwx------. 1 ga ga 64 mar  8 16:32 109 -> socket:[27449873]
+found: /usr/bin/iceweasel
+```
+
+easy, right? It is. However, when we reach to this point, the process may have already exited, or the socket being closed. It's not accurate, and besides, many rootkits hide their activity from /proc (PIDs, connections, etc).
+
+What options do we have then?
+One approach is to have a list of known PIDs, this is, a list of PIDs which have opened connections. 
+
+We listen asynchronously for PIDs which open sockets, so when a connection hits the NFQUEUE target and it's redirected to our process, we can get the Inode and search for the PID in a very small list of PIDs. That increase the chances to get the correct PID/process name.
+
+We can do it using different methods:
+
+* **auditd:**
+> auditd  is the userspace component to the Linux Auditing System. It's responsible for writing audit records to the disk
+
+[Linux Auditing System](https://github.com/linux-audit/audit-kernel):
+> The Linux Audit subsystem provides a secure logging framework that is used to capture and record security relevant events. It consists of a kernel component which generates audit records based on system activity, a userspace daemon which logs these records to a local file or a remote aggregation server, and a set of userspace tools to for audit log inspection and post-processing.
+
+We can add rules to auditd, to filter for sycalls, thus we can filter by socket/socketpair/connect/execve, etc:
+> auditctl -a exit,always -F arch=b64 -S socket,connect -k opensnitch
+
+Now if you look in journalctl, you'll see a lot of auditd messages:
+```
+mar 08 18:37:48 ono-sendai audit[12704]: SYSCALL arch=c000003e syscall=41 success=yes exit=204 a0=a a1=2 a2=0 a3=7f02480008d0 items=0 ppid=12654 pid=12704 auid=1000 uid=1000 gid=1000 euid=1000 suid>
+mar 08 18:37:48 ono-sendai audit: PROCTITLE proctitle="iceweasel"
+mar 08 18:37:48 ono-sendai audit: PATH item=0 name="/run/user/1000/bus" inode=41813 dev=00:15 mode=0100400 ouid=0 ogid=0 rdev=00:00 obj=unconfined_u:object_r:var_run_t:s0 nametype=NORMAL cap_fp=0 c>
+mar 08 18:37:48 ono-sendai audit: CWD cwd="/tmp"
+mar 08 18:37:48 ono-sendai audit: SOCKADDR saddr=01002FF2756E2F7FF573613030302F343435627573
+```
+
+If you look close enough, you'll see that it's reporting the PID which opened the socket (pid=12704). And this is reported very fast, as soon as it happens.
+
 **References:**
 
 [0] How Linux creates sockets - https://ops.tips/blog/how-linux-creates-sockets/
