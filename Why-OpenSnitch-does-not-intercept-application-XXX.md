@@ -1,4 +1,4 @@
-In order to know what process opened a particular connection, we need at least 4 things:
+In order to know what process opened a particular connection, we need to know at least 4 things:
 
 1. Intercept the connection using iptables and redirect it to us.
 
@@ -32,7 +32,7 @@ When a new connection is opened, 5 steps happen in the system (well, many more, 
 4. The connection travels through iptables.
 5. The connection leaves the system.
 
-By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode and nor the PID of the process who created it, thus we can't show the user the name of the process who created the connection.
+By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode nor the PID of the process who created it, thus we can't show the name of the process who created the connection.
 
 That's why we need to find it out using different mechanisms (asking the kernel via netlink, parsing /proc, ebpf...).
 
@@ -57,10 +57,12 @@ Notice that at this point of the path, we can't know if a connection is NEW, EST
 
 But on the other hand, we're intercepting connections faster and earlier than on the MANGLE table, so maybe we can get processes faster and not miss them.
 
+So, we know that a connection is about to leave the system, and we have the source port/ip and destination/port, how do we find out the PID of the process?
+
 #
 ### 2. Find the socket inode of the connection (sockfs)
 
-So, in order to identify a connection we need an Inode. Basically because there's no way to get the PID directly. If you realize, we're going backwards, undoing what the kernel did (sys_socket() -> sock_create() -> sock_alloc() -> sock_alloc_inode() -> <iptables>).
+In order to identify a connection we need an Inode. Basically because there's no way to get the PID directly. If you realize, we're going backwards, undoing what the kernel did (sys_socket() -> sock_create() -> sock_alloc() -> sock_alloc_inode() -> <iptables>).
 
 What we know at this point?
 
