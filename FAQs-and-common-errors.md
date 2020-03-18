@@ -2,7 +2,7 @@
 
 * **OpenSnitch icon doesn't show up on gnome-shell**
 
-On gnome-shell3, the systray icon doesn't show up. Some recommend install gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
+On gnome-shell3, the systray icon doesn't show up. Some recommend installing gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
 
 If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
 
@@ -21,7 +21,7 @@ This is because opensnitch uses [ftrace](https://www.kernel.org/doc/Documentatio
 
 ftrace mounts a file system called _debugfs_ in /sys/kernel/debugfs, and outputs kernel events to _/sys/kernel/debugfs/tracing/trace_ and _/sys/kernel/debugfs/tracing/trace_pipe_
 
-If for any reason those files can not be opened, opensnitch does not work. 
+If for some reason those files can not be opened, opensnitch does not work. 
 
 Some reasons because ftrace is not available:
 
@@ -39,6 +39,26 @@ Quoting anreiple in issue n.235:
 > Since kernel 4.17 if you have UEFI Secure Boot enabled then kernel does lockdown - using kernel probes, 3rd party kernel modules (even signed), etc is restricted
 
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
+
+* **GUI crash/exception/does not show up**
+
+First of all, check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
+
+If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). If it doesn't work, report it describing the steps to reproduce it, and the exception or log.
+
+```
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/site-packages/opensnitch/dialogs/prompt.py", line 362, in _on_apply_clicked
+    self._rule.name = slugify("%s %s %s" % (self._rule.action, self._rule.operator.type, self._rule.operator.data))
+  File "/usr/lib/python3.8/site-packages/slugify.py", line 24, in slugify
+    unicode(
+NameError: name 'unicode' is not defined
+```
+
+For ArchLinux/Manjaro users this worked:
+> installed was from AUR python-unicode-slugify-git r43.b696c37-1
+
+> removed it and installed python-unicode-slugify 0.1.3-1.
 
 
 ***
