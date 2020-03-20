@@ -1,5 +1,26 @@
 ### Known problems
 
+* **GUI crash/exception/does not show up**
+
+First of all, check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
+
+If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). If it doesn't work, report it describing the steps to reproduce it, and the exception or log. For example:
+```
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/site-packages/opensnitch/dialogs/prompt.py", line 362, in _on_apply_clicked
+    self._rule.name = slugify("%s %s %s" % (self._rule.action, self._rule.operator.type, self._rule.operator.data))
+  File "/usr/lib/python3.8/site-packages/slugify.py", line 24, in slugify
+    unicode(
+NameError: name 'unicode' is not defined
+```
+
+For ArchLinux/Manjaro users this worked:
+> installed was from AUR python-unicode-slugify-git r43.b696c37-1
+
+> removed it and installed python-unicode-slugify 0.1.3-1.
+
+
+
 * **OpenSnitch icon doesn't show up on gnome-shell**
 
 On gnome-shell3, the systray icon doesn't show up. Some recommend installing gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
@@ -40,26 +61,6 @@ Quoting anreiple in issue n.235:
 
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
 
-* **GUI crash/exception/does not show up**
-
-First of all, check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
-
-If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). If it doesn't work, report it describing the steps to reproduce it, and the exception or log.
-
-```
-Traceback (most recent call last):
-  File "/usr/lib/python3.8/site-packages/opensnitch/dialogs/prompt.py", line 362, in _on_apply_clicked
-    self._rule.name = slugify("%s %s %s" % (self._rule.action, self._rule.operator.type, self._rule.operator.data))
-  File "/usr/lib/python3.8/site-packages/slugify.py", line 24, in slugify
-    unicode(
-NameError: name 'unicode' is not defined
-```
-
-For ArchLinux/Manjaro users this worked:
-> installed was from AUR python-unicode-slugify-git r43.b696c37-1
-
-> removed it and installed python-unicode-slugify 0.1.3-1.
-
 
 ***
 
@@ -85,4 +86,4 @@ The UI service is able to use a TCP listener instead of a UNIX socket, that mean
 
 **Which connections does OpenSnitch intercept?**
 
-We currently (v1.0.0-rc4) only intercept new connections of TCP, UDP and UDPLITE protocols, to/from any port.
+We currently (v1.0.0-rc4) only intercept new connections (iptables/conntrack state NEW) of TCP, UDP and UDPLITE protocols, to/from any port.
