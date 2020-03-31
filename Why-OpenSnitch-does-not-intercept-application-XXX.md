@@ -1,8 +1,20 @@
-In order to know what process opened a particular connection, we need to know at least 4 things:
+**tl;dr**
+
+- _netlink_ does not return the connection we're querying for.
+
+- the connection does not exist in `/proc/net/tcp|udp|udplite|`...
+
+- the Inode does not exist under `/proc/<PID>/fd/`
+
+- the PID entry does not exist under `/proc/`
+
+***
+
+In order to know what process opened a particular connection (in userspace), we need to know at least 4 things:
 
 1. Intercept the connection using iptables and redirect it to us.
 
-2. Find the socket inode of the connection (sockfs):
+2. Find the socket inode of the connection (SockFS):
 
    2.1 Using ProcFS
 
@@ -14,13 +26,13 @@ In order to know what process opened a particular connection, we need to know at
 
    3.2 or using Ftrace
 
-   3.3 or using procfs
+   3.3 or using ProcFS
 
 4. Find the application name and the command line (and (optionally) the directory from where it was executed):
 
    4.1 Using auditd
 
-   4.2 Using procfs
+   4.2 Using ProcFS
 
 # 
 ### 1. Intercept the connection using iptables and redirect it to us.
@@ -28,11 +40,11 @@ In order to know what process opened a particular connection, we need to know at
 When a new connection is opened, 5 steps happen in the system (well, many more, but for simplicity sake):
 1. An application creates a socket() [0].
 2. A socket inode is allocated [1].
-3. The connection details are dumped to `procfs`.
+3. The connection details are dumped to `ProcFS`.
 4. The connection travels through iptables.
 5. The connection leaves the system.
 
-By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode nor the PID of the process who created it, thus we can't show the name of the process who created the connection.
+By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode nor the PID of the process who created it, thus we can't show the name of the process who created the connection to the user.
 
 That's why we need to find it out using different mechanisms (asking the kernel via netlink, parsing /proc, ebpf...).
 
@@ -69,7 +81,7 @@ In order to identify a connection we need an Inode. Basically because there's no
 
 What we know at this point?
 
-Socket Inodes are written to `/proc/<PID>/fd/`. The files written there are symlinks (not exactly, but neverminds now), and points to the type of object it points to, for example:
+Socket Inodes are written to `/proc/<PID>/fd/` (and `/proc/<PID>/task/<TID>/fd/`). The files written there are symlinks (not exactly, but neverminds now), and points to the type of object it points to, for example:
 ```
 $ ls -l /proc/1/fd/
 lrwx------. 1 root root 64 mar  8 16:37 99 -> 'socket:[18403475]'
@@ -128,7 +140,10 @@ When we ask the kernel for a specific socket, it responds with a struct with the
            };
 ```
 
-So there it is, the inode. Now that we have the inode, let's find the PID.
+So there it is, the inode. 
+
+However netlink does not always return a match (TODO: explain why), specially for UDP/broadcast connections.
+In these cases we can query just for the source port of the connection, which normally will return just one entry, and in some cases (ntp) it will return several inodes for the same srcPort:srcIP<->dstIP:dstPort connection.
 
 
 # 
@@ -158,7 +173,7 @@ One approach is to have a list of known PIDs, this is, a list of PIDs which have
 
 We listen asynchronously for PIDs which open sockets, and when a connection hits the NFQUEUE target and it's redirected to our process, we can get the Inode and search for the PID in a very small list of PIDs. That increase the chances to get the correct PID/process name.
 
-We can do it using different methods:
+We can accomplish it using different methods:
 
 * **auditd:**
 > auditd  is the userspace component to the Linux Auditing System. It's responsible for writing audit records to the disk
@@ -167,7 +182,7 @@ We can do it using different methods:
 > The Linux Audit subsystem provides a secure logging framework that is used to capture and record security relevant events. It consists of a kernel component which generates audit records based on system activity, a userspace daemon which logs these records to a local file or a remote aggregation server, and a set of userspace tools to for audit log inspection and post-processing.
 
 We can add rules to auditd, to filter for sycalls, thus we can filter by socket/socketpair/connect/execve, etc:
-> auditctl -a exit,always -F arch=b64 -S socket,connect -k opensnitch
+> auditctl -a exit,always -F arch=b64 -S socket,connect,bind -k opensnitch
 
 Now if you look in journalctl, you'll see a lot of auditd messages:
 ```
@@ -180,9 +195,15 @@ mar 08 18:37:48 ono-sendai audit: SOCKADDR saddr=01002FF2756E2F7FF573613030302F3
 
 If you look close enough, you'll see that it's reporting the PID which opened the socket (pid=12704). And this is reported very fast, as soon as it happens.
 
+Thus, we can go directly to `/proc/<PID>`, without having to iterate over all the `/proc` entries.
+
 * **ftrace:**
 
-* **procfs:**
+https://www.kernel.org/doc/html/latest/trace/ftrace.html
+
+TODO
+
+* **ProcFS:**
 
 ***
 
@@ -199,3 +220,7 @@ If you look close enough, you'll see that it's reporting the PID which opened th
 [4] https://ops.tips/blog/how-linux-creates-sockets/
 
 [5] netlink howto https://lwn.net/Articles/208755/
+
+[6] https://linux-kernel-labs.github.io/refs/heads/master/labs/networking.html#
+
+[7] https://kernelnewbies.org/Simple_UDP_Server
