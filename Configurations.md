@@ -18,7 +18,16 @@ If you change the configuration or the rules under _/etc/opensnitchd/_, they'll 
 
 **NOTE about _intercept_unknown_ option**: It was added when OpenSnitch used to miss a lot of connections (couldn't find pid/process in /proc). As of v1.0.0rc5 version, maybe it's safe to set it to false, and just let drop those unknown spare connections. It's up to you.
 
-### GUI configuration
+***
+
+### GUI
+
+**Single UI with many computers**
+
+Use --socket "[::]:50051" to have the UI use TCP instead of a Unix socket and run the daemon on another computer with -ui-socket "x.x.x.x:50051" (where x.x.x.x is the IP of the computer running the UI service).
+
+**configuration**
+
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
 
 It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by the GUI.
@@ -28,6 +37,8 @@ The prompt dialog default options can also be customized editing the file _$HOME
 `{"default_timeout": 15, "default_action": "deny", "default_duration": "once"}`
 
 **NOTE:** starting from v1.0.0-rc3, this file (_$HOME/.opensnitch/ui-config.json_) is no longer used or created.
+
+***
 
 ### Rules
 
