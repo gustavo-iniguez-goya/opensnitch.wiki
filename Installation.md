@@ -98,7 +98,7 @@ This will install the `opensnitch-ui` command on your system (you can auto start
 
 ### Cross compiling the daemon for other architectures (arm)
 
-The following steps are for compile OpenSnitch on _Debian testing_ for arm. You may run into incompabilities on other distros (like Debian sid).
+The following steps are for compile OpenSnitch on _Debian testing_ for armhf. You may run into incompabilities on other distros (like Debian sid).
 
 ```
 $ sudo dpkg --add-architecture armhf
@@ -109,6 +109,17 @@ $ sudo apt install gcc-8-arm-linux-gnueabihf gcc-8-arm-linux-gnueabihf-base gcc-
 $ export CC=arm-linux-gnueabi-gcc
 $ export CGO_LDFLAGS="-L/usr/lib/arm-linux-gnueabihf/"
 $ GOOS=linux GOARM=7 GOARCH=arm CGO_ENABLED=1 PKG_CONFIG_PATH="/usr/lib/arm-linux-gnueabihf/pkgconfig/"  go build -o opensnitchd-arm -x .
+```
+
+**arm64**
+```
+$ sudo dpkg --add-architecture arm64
+$ sudo apt update
+$ sudo apt install libnetfilter-queue-dev:arm64 libmnl-dev:arm64
+$ apt install gccgo-aarch64-linux-gnu 
+$ export CC=aarch64-linux-gnu-gcc
+$ export CGO_LDFLAGS="-L/usr/lib/aarch64-linux-gnu/"
+$ GOOS=linux GOARCH=arm64 CGO_ENABLED=1 PKG_CONFIG_PATH="/usr/lib/aarch64-linux-gnu/pkgconfig/"  go build -o opensnitchd-arm64 .
 ```
 
 ***
