@@ -21,7 +21,7 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
  * UI (v1.0.0-rc4):
    - Debian >= 9
    - Ubuntu >= 16.x
-   - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) )
+   - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++`)
 
  * Window Managers:
    - Cinnamon
