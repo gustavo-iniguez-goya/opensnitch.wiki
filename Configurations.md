@@ -26,17 +26,15 @@ If you change the configuration or the rules under _/etc/opensnitchd/_, they'll 
 
 Use --socket "[::]:50051" to have the UI use TCP instead of a Unix socket and run the daemon on another computer with -ui-socket "x.x.x.x:50051" (where x.x.x.x is the IP of the computer running the UI service).
 
+`# /usr/bin/opensnitchd -rules-path /etc/opensnitchd/rules -ui-socket 172.17.0.1:50051`
+
+`$ /usr/local/bin/opensnitch-ui --socket "[::]:50051"`
+
 **configuration**
 
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
 
 It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by the GUI.
-
-The prompt dialog default options can also be customized editing the file _$HOME/.opensnitch/ui-config.json_:
-
-`{"default_timeout": 15, "default_action": "deny", "default_duration": "once"}`
-
-**NOTE:** starting from v1.0.0-rc3, this file (_$HOME/.opensnitch/ui-config.json_) is no longer used or created.
 
 ***
 
