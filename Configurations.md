@@ -32,7 +32,7 @@ Use --socket "[::]:50051" to have the UI use TCP instead of a Unix socket and ru
 
 ![image](https://user-images.githubusercontent.com/2742953/82752021-9d328380-9dbb-11ea-913e-80f7b551a6c7.png)
 
-**configuration**
+**Configuration**
 
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
 
@@ -43,6 +43,12 @@ It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by 
 ***
 
 ### Rules
+
+Rules can be edited from the GUI, by clicking on the name of the rule:
+
+![image](https://user-images.githubusercontent.com/2742953/82753008-95c2a880-9dc2-11ea-8c6a-23e1ce0f3aa4.png)
+
+![image](https://user-images.githubusercontent.com/2742953/82752940-fd2c2880-9dc1-11ea-82df-55015e6c049e.png)
 
 Rules are stored as JSON files inside the `-rule-path` folder, in the simplest cast a rule looks like this:
 
