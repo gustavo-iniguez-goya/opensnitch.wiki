@@ -112,6 +112,9 @@ $ GOOS=linux GOARM=7 GOARCH=arm CGO_ENABLED=1 PKG_CONFIG_PATH="/usr/lib/arm-linu
 ```
 
 **arm64**
+
+Discussion regarding running the daemon on arm64: [#18](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18)
+
 ```
 $ sudo dpkg --add-architecture arm64
 $ sudo apt update
@@ -141,3 +144,4 @@ While the UI can be started just by executing the `opensnitch-ui` command.
 You can also use `--socket "[::]:50051"` to have the UI use TCP instead of a unix socket and run the daemon on another
 computer with `-ui-socket "x.x.x.x:50051"` (where `x.x.x.x` is the IP of the computer running the UI service).
 
+![image](https://user-images.githubusercontent.com/2742953/82752021-9d328380-9dbb-11ea-913e-80f7b551a6c7.png)
