@@ -1,8 +1,16 @@
 ### Known problems
 
-* **GUI crash/exception/does not show up**
+**GUI crash/exception/does not show up**
 
-First of all, check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
+If you have installed it by double clicking on the pkgs, using a graphical installer, try to install it from command line:
+
+> $ sudo dpkg -i `*opensnitch*deb`; sudo apt -f install
+
+See [issue #25](https://github.com/gustavo-iniguez-goya/opensnitch/issues/25) and [issue #16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) for additional information.
+
+--
+
+Check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
 
 If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). If it doesn't work, report it describing the steps to reproduce it, and the exception or log. For example:
 ```
@@ -14,25 +22,32 @@ Traceback (most recent call last):
 NameError: name 'unicode' is not defined
 ```
 
+--
+
 For ArchLinux/Manjaro users this worked:
 > installed was from AUR python-unicode-slugify-git r43.b696c37-1
 
 > removed it and installed python-unicode-slugify 0.1.3-1.
 
+--
 
-
-* **OpenSnitch icon doesn't show up on gnome-shell**
+**OpenSnitch icon doesn't show up on gnome-shell**
 
 On gnome-shell3, the systray icon doesn't show up. Some recommend installing gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
 
 If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
 
-* **UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
+--
 
-Not solution and not workaround for now.
+**UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
 
+~Not solution and not workaround for now.~
 
-* **opensnitchd does not start || opensnitchd service do not start**
+As of v1.0.0rc9 it works. But if you experience this error again, open a new issue please.
+
+--
+
+**opensnitchd does not start || opensnitchd service do not start**
 
 A common error you may encounter (in the original repo):
 
@@ -40,11 +55,11 @@ A common error you may encounter (in the original repo):
 
 This is because opensnitch uses [ftrace](https://www.kernel.org/doc/Documentation/trace/ftrace.txt) to get running processes (pids). 
 
-ftrace mounts a file system called _debugfs_ in /sys/kernel/debugfs, and outputs kernel events to _/sys/kernel/debugfs/tracing/trace_ and _/sys/kernel/debugfs/tracing/trace_pipe_
+`ftrace` mounts a file system called _debugfs_ in /sys/kernel/debugfs, and outputs kernel events to _/sys/kernel/debugfs/tracing/trace_ and _/sys/kernel/debugfs/tracing/trace_pipe_
 
-If for some reason those files can not be opened, opensnitch does not work. 
+If for some reason those files can not be opened, opensnitch will not work. 
 
-Some reasons because ftrace is not available:
+Some reasons because `ftrace` is not available:
 
 * debugfs is not mounted. If it's mounted you should see a similar output:
 ```
@@ -55,7 +70,7 @@ Some reasons because ftrace is not available:
 
 * log in syslog or journalctl: _Lockdown: opensnitchd: Use of kprobes is restricted; see man kernel_lockdown.7_
 
-Quoting anreiple in issue n.235: 
+Quoting `anreiple` in issue n.235: 
 
 > Since kernel 4.17 if you have UEFI Secure Boot enabled then kernel does lockdown - using kernel probes, 3rd party kernel modules (even signed), etc is restricted
 
