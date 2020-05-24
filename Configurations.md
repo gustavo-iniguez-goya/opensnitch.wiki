@@ -30,11 +30,15 @@ Use --socket "[::]:50051" to have the UI use TCP instead of a Unix socket and ru
 
 `$ /usr/local/bin/opensnitch-ui --socket "[::]:50051"`
 
+![image](https://user-images.githubusercontent.com/2742953/82752021-9d328380-9dbb-11ea-913e-80f7b551a6c7.png)
+
 **configuration**
 
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
 
 It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by the GUI.
+
+![image](https://user-images.githubusercontent.com/2742953/82752761-aa9e3c80-9dc0-11ea-90eb-992a99f0b878.png)
 
 ***
 
