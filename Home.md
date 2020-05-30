@@ -1,7 +1,7 @@
 Welcome to the opensnitch wiki!
 
 
-You can download them from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
+Download opensnitch from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
 
 ### Documentation
 
@@ -11,3 +11,5 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
 
 
 [FAQs and common errors.](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs-and-common-errors)
+
+[Examples of opensnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
