@@ -50,6 +50,18 @@ Rules can be edited from the GUI, by clicking on the name of the rule:
 
 ![image](https://user-images.githubusercontent.com/2742953/82752940-fd2c2880-9dc1-11ea-82df-55015e6c049e.png)
 
+Each field can be literal or a regex expression.
+
+Some examples:
+
+- Filtering by several ports using this regex: `[x] To this port: (53|80|443)`
+- Filtering a domain, and nothing else: `[x] To this host: github.com`
+- Filtering a domain and its subdomains: `[x] To this host: .*github.com`
+- Filtering an executable path: `[x] From this executable: /usr/bin/python3`
+- Filtering an executable path with regex: `[x] From this executable: /usr/bin/python[0-9\.]`
+
+---
+
 Rules are stored as JSON files inside the `-rule-path` folder, in the simplest cast a rule looks like this:
 
 ```json
