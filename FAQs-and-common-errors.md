@@ -12,7 +12,9 @@ See [issue #25](https://github.com/gustavo-iniguez-goya/opensnitch/issues/25) an
 
 Check that you don't have a previous installation of opensnitch GUI in _/usr/lib/python3*/*/opensnitch/_ or _/usr/local/lib/python3*/*/opensnitch/_
 
-If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). If it doesn't work, report it describing the steps to reproduce it, and the exception or log. For example:
+If you have a previous installation remove it, and install the GUI again (you may have an installation of the original repo). 
+
+If it doesn't work, report it describing the steps to reproduce it, and the exception or log. For example:
 ```
 Traceback (most recent call last):
   File "/usr/lib/python3.8/site-packages/opensnitch/dialogs/prompt.py", line 362, in _on_apply_clicked
@@ -76,6 +78,10 @@ Quoting `anreiple` in issue n.235:
 
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
 
+**Another possible error:**
+> [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitt
+
+Open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
 
 ***
 
