@@ -41,14 +41,6 @@ If you know how to fix this problem, open a bug indicating the workaround, or se
 
 --
 
-**UI doesn't load/crashes on LinuxMint 19.3 (or others): QSQLITE driver not loaded**
-
-~Not solution and not workaround for now.~
-
-As of v1.0.0rc9 it works. But if you experience this error again, open a new issue please.
-
---
-
 **opensnitchd does not start || opensnitchd service do not start**
 
 A common error you may encounter (in the original repo):
@@ -79,9 +71,9 @@ Quoting `anreiple` in issue n.235:
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
 
 **Another possible error:**
-> [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitt
+> [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitted.
 
-Open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
+Fixed in 1.0.0rc10. If you still see this error open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
 
 ***
 
@@ -108,3 +100,15 @@ The UI service is able to use a TCP listener instead of a UNIX socket, that mean
 **Which connections does OpenSnitch intercept?**
 
 We currently (v1.0.0-rc4) only intercept new connections (iptables/conntrack state NEW) of TCP, UDP and UDPLITE protocols, to/from any port.
+
+**What means "intercept unknown connections" configuration option**
+
+When a process established a new connection, we first receive the connection information. Then, we try to get who created the connection.
+
+Sometimes we fail to discover the PID of the process, or the path of the PID, thus in these cases if you check this option, a pop-up will be appear to allow or deny an "unknown connection".
+
+**What's the behaviour of daemon's default action "deny"**
+
+The daemon option "default_action" "deny" will block ALL traffic (as of version 1.0.0rc10) that is not answered or configured by the user. If an outgoing connection timeouts while waiting for user action, then it'll apply the default action.
+
+But not only that, because as we don't intercept ICMP, IGMP or SCTP (among others), they'll also be blocked. We'll add an option to configure this behaviour in the near future.
