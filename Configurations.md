@@ -60,6 +60,14 @@ Some examples:
 - Filtering an executable path: `[x] From this executable: /usr/bin/python3`
 - Filtering an executable path with regex: `[x] From this executable: /usr/bin/python[0-9\.]`
 
+[Python regular expression documentation](https://docs.python.org/3.3/howto/regex.html)
+
+[Golang regular expression documentation](https://golang.org/pkg/regexp/syntax/)
+
+[Golang regular expression syntax](https://github.com/google/re2/wiki/Syntax)
+
+**Note:** Golang does not support Perl syntax (like (?!...))
+
 ---
 
 Rules are stored as JSON files inside the `-rule-path` folder, in the simplest cast a rule looks like this:
