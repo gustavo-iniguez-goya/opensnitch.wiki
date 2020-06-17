@@ -42,7 +42,7 @@ It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by 
 
 ***
 
-### Rules
+### Rules Editor
 
 Rules can be edited from the GUI, by clicking on the name of the rule:
 
@@ -68,7 +68,24 @@ Some examples:
 
 **Note:** Golang does not support Perl syntax (like (?!...))
 
+However you can use negated chars classes. For example, block all outgoing connections, except those to localhost:
+`[x] Action: deny`
+`[x] To this destination IP: [^:127.0.0.1:]`
+
+**Unconditionally blocking lists**
+
+As of v1.0.0rc10 there's no support for blocking or allowing connections ignoring the rest of the rules (see #36).
+
+But you can achieve it using iptables:
+- Allow ICMP:
+`iptables -t mangle -I OUTPUT -p icmp -j ACCEPT`
+
+- Allow localhost connections:
+`iptables -t mangle -I OUTPUT -d 127.0.0.1 -j ACCEPT`
+
 ---
+
+### Rules format
 
 Rules are stored as JSON files inside the `-rule-path` folder, in the simplest cast a rule looks like this:
 
