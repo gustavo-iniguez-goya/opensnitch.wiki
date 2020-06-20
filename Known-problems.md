@@ -1,5 +1,3 @@
-### Known problems
-
 **GUI crash/exception/does not show up**
 
 If you have installed it by double clicking on the pkgs, using a graphical installer, try to install it from command line:
