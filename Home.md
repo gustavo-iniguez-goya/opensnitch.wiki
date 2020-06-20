@@ -10,6 +10,8 @@ Download opensnitch from the [release](https://github.com/gustavo-iniguez-goya/o
 [What can you configure and how it works.](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Configurations)
 
 
-[FAQs and common errors.](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs-and-common-errors)
+[FAQs](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs)
+
+[Known problems](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems)
 
 [Examples of opensnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
