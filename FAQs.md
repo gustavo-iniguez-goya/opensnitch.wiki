@@ -1,6 +1,3 @@
-### FAQs
-
-
 **OpenSnitch displays too many dialogs to allow/deny connections**
 
 Yes, it does. But only the first time it is used. Once you configure which processes/connections you want to allow/deny, you won't notice that it's running. Really.
