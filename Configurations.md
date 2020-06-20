@@ -3,16 +3,20 @@ Some default working options can be customized in the file _/etc/opensnitchd/def
 
 ```
 {
-  "default_action":    "deny",
-  "default_duration":  "once",
-  "intercept_unknown":  true
+  "DefaultAction":     "deny",
+  "DefaultDuration":   "once",
+  "InterceptUnknown":   true,
+  "ProcMonitorMethod": "proc",
+  "LogLevel": 1
 }
 ```
 
- * default_action: allow | deny
- * default_duration: once | always | until restart | 30s | 5m | 15m | 30m | 1h
- * intercept_unknown: true | false
+ * DefaultAction: allow | deny
+ * DefaultDuration: once | always | until restart | 30s | 5m | 15m | 30m | 1h
+ * InterceptUnknown: true | false
    - Block or allow connections whose process path has not been found.
+ * ProcMonitorMethod: proc | ftrace | audit
+ * LogLevel: 0 to 4 (debug, info, important, warning, error)
 
 If you change the configuration or the rules under _/etc/opensnitchd/_, they'll be reloaded. No restart is needed.
 
@@ -21,6 +25,10 @@ If you change the configuration or the rules under _/etc/opensnitchd/_, they'll 
 ***
 
 ### GUI
+
+By default OpenSnitch UI listen in a local Unix socket in /tmp/osui.sock.
+
+In some distros, /tmp is cleared out every time in a while, so you're encouraged to change it to other location.
 
 **Single UI with many computers**
 
@@ -35,6 +43,8 @@ Use --socket "[::]:50051" to have the UI use TCP instead of a Unix socket and ru
 **Configuration**
 
 The GUI saves the changes you make every time you resize the statistics window, or when answering a connection prompt dialog. It'll also remember which tab you clicked the last time.
+
+The size of each column of each tab will also be saved.
 
 It is saved under _$HOME/.config/opensnitch/settings.conf_, and it's handled by the GUI.
 
