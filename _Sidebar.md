@@ -1,0 +1,6 @@
+1. [Installation](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Installation)
+2. [Compilation](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Compilation)
+3. [Configuration](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Configurations)
+4. [FAQs and common errors](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs-and-common-errors)
+   1. [Why OpenSnitch does not intercept application XXX](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Why-OpenSnitch-does-not-intercept-application-XXX)
+5. [Examples OpenSnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
