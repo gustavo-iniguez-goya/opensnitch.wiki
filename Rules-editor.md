@@ -18,7 +18,7 @@ Some examples:
 
     targets ports 5551, 5552, 5553, 5554 OR 5555.
 
-- Filtering a domain, and nothing else: `[x] To this host: github.com`
+- Filtering exact domain, and nothing else: `[x] To this host: github.com`
 - Filtering a domain and its subdomains: `[x] To this host: .*\.github.com`
 - Filtering an executable path: 
 
@@ -28,17 +28,21 @@ Some examples:
 - Filtering an executable path with regexp:
      Any python binary in /usr/bin/:
 
-    `[x] From this executable: /usr/bin/python[0-9\.]*`
+    `[x] From this executable: /usr/bin/python[0-9\.]*$`
 
      Modified ping binaries:
 
     `[x] From this executable: (?i:.*ping)`
+     
+     ![](https://user-images.githubusercontent.com/2742953/85209253-aa994a00-b336-11ea-87d9-a7a650510b6b.png)
 
-![](https://user-images.githubusercontent.com/2742953/85209253-aa994a00-b336-11ea-87d9-a7a650510b6b.png)
+See these issues for some discussions: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31)
 
+**Note:** Don't use , to specify domains, IPs, etc. It's not supported. For example this won't work:
 
-***
+> [x] To this host: www.example.org, www.test.me
 
+---
 
 [Python regular expression documentation](https://docs.python.org/3.3/howto/regex.html)
 
