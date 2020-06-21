@@ -1,4 +1,14 @@
-**GUI crash/exception/does not show up**
+[GUI crash/exception/does not show up](#GUI-crash-exception-or-does-not-show-up)
+
+[OpenSnitch icon doesn't show up on gnome-shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
+
+[opensnitchd does not start](#opensnitchd-does-not-start)
+
+[Kernel panic on >= 5.6.16](#kernel-panics)
+
+***
+
+### GUI crash, exception or does not show up
 
 If you have installed it by double clicking on the pkgs, using a graphical installer, try to install it from command line:
 
@@ -31,7 +41,7 @@ For ArchLinux/Manjaro users this worked:
 
 --
 
-**OpenSnitch icon doesn't show up on gnome-shell**
+### OpenSnitch icon does not show up on gnome-shell
 
 On gnome-shell3, the systray icon doesn't show up. Some recommend installing [gnome-shell-extension-appindicator](https://extensions.gnome.org/extension/615/appindicator-support/),[desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
 
@@ -39,7 +49,7 @@ If you know how to fix this problem, open a bug indicating the workaround, or se
 
 --
 
-**opensnitchd does not start || opensnitchd service do not start**
+### opensnitchd does not start
 
 A common error you may encounter (in the original repo):
 
@@ -70,11 +80,17 @@ Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opens
 
 ---
 
-**Another possible error:**
+**Another possible error**
 > [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitted.
 
 Fixed in 1.0.0rc10. If you still see this error open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
 
 ***
 
+### Kernel panics
 
+Some users have reported kernel panics with kernel 5.6.16 ([#297](https://github.com/evilsocket/opensnitch/issues/297)) and other kernels([#41](https://github.com/gustavo-iniguez-goya/opensnitch/issues/41)). **deathtrip** found that the culprit in his/her case was a configuration of the Arch's linux-hardened kernel command line option. 
+
+Removing the following options from the kernel booting parameters solved the issue:
+
+`slab_nomerge slub_debug=FZP vsyscall=none module.sig_enforce=1 page_alloc.shuffle=1`
