@@ -29,3 +29,7 @@ Sometimes we fail to discover the PID of the process, or the path of the PID, th
 The daemon option "default_action" "deny" will block ALL traffic (as of version 1.0.0rc10) that is intercepted by _iptables_ and is not answered or configured by the user. If an outgoing connection timeouts while waiting for user action, then it'll apply the default action.
 
 But not only that, because as we don't intercept ICMP, IGMP or SCTP (among others), they'll also be blocked. We'll add an option to configure this behaviour in the near future.
+
+If you need to allow this kind of traffic, you can add a rule directly to iptables/nftables:
+
+`iptables -t mangle -I OUTPUT -p icmp -j ACCEPT`
