@@ -33,7 +33,7 @@ For ArchLinux/Manjaro users this worked:
 
 **OpenSnitch icon doesn't show up on gnome-shell**
 
-On gnome-shell3, the systray icon doesn't show up. Some recommend installing gnome-shell-extension-[appindicator,desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
+On gnome-shell3, the systray icon doesn't show up. Some recommend installing [gnome-shell-extension-appindicator](https://extensions.gnome.org/extension/615/appindicator-support/),[desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
 
 If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
 
@@ -67,6 +67,8 @@ Quoting `anreiple` in issue [#235](https://github.com/evilsocket/opensnitch/issu
 > Since kernel 4.17 if you have UEFI Secure Boot enabled then kernel does lockdown - using kernel probes, 3rd party kernel modules (even signed), etc is restricted
 
 Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opensnitch/releases/tag/v1.0.0-rc3), there's an alternative method to workaround this problem.
+
+---
 
 **Another possible error:**
 > [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitted.
