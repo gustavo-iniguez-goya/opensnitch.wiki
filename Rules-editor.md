@@ -2,6 +2,8 @@ Rules can be edited from the GUI, by clicking on the name of the rule:
 
 ![image](https://user-images.githubusercontent.com/2742953/82753008-95c2a880-9dc2-11ea-8c6a-23e1ce0f3aa4.png)
 
+Since the rules are checked in alphabetical order based in the name, for now, if you want to prioritize rules over others, name them as `000-allow-xxx`, `001-deny-yyy`, and so on.
+
 ![image](https://user-images.githubusercontent.com/2742953/82752940-fd2c2880-9dc1-11ea-82df-55015e6c049e.png)
 
 Each field can be literal or a regex expression.
