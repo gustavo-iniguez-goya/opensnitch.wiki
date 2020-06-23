@@ -3,13 +3,14 @@
 **Note:**
 This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
 
-The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x)
+---
 
-If you don't want to install those pip packages, you'll need to install the following:
+
+The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x). Moreover, Ubuntu 20.04 python3-grpcio (version 1.16.1) differs from official 1.16.x that causes some working problems. 
+
+If you still don't want to install those pip packages, you'll need to install the following:
 ```
-$ sudo apt install python3-grpcio
-$ sudo apt install python3-protobuf
-$ sudo apt install python3-slugify
+$ sudo apt install python3-grpcio python3-protobuf python3-slugify
 ```
 
 **tl;dr**
@@ -26,13 +27,11 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
 
 **These packages have been (briefly) tested on:**
  * Daemon (v1.0.0-rc5):
-   - ArchLinux
    - RedHat Enterprise >= 7.0
    - Debian >= 8
    - LinuxMint >= 18
    - Ubuntu >= 16 (works also on 14.04, but it lacks upstart service file. **dpkg must be at least .1.17.x**)
  * UI (v1.0.0-rc4):
-   - ArchLinux
    - Debian >= 9
    - Ubuntu >= 16.x
    - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel`)
