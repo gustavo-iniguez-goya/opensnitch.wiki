@@ -1,9 +1,9 @@
 ### Installation using DEB packages
 
 **Note:**
-This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), so don't expect it to be bug free or lintian errors/warnings free.
+This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
 
-The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (LinuxMint <= 19, ...)
+The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x)
 
 If you don't want to install those pip packages, you'll need to install the following:
 ```
