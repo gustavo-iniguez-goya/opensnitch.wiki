@@ -8,6 +8,7 @@ The reason for installing some dependencies using `pip` is that they are not alw
 If you don't want to install those pip packages, you'll need to install the following:
 ```
 $ sudo apt install python3-grpcio
+$ sudo apt install python3-protobuf
 $ sudo apt install python3-slugify
 ```
 
