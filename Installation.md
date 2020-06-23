@@ -5,6 +5,12 @@ This packages are provided to you in the aim of being useful and ease the instal
 
 The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (LinuxMint <= 19, ...)
 
+If you don't want to install those pip packages, you'll need to install the following:
+```
+$ sudo apt install python3-grpcio
+$ sudo apt install python3-slugify
+```
+
 **tl;dr**
 
 > $ sudo dpkg -i opensnitch*.deb python-opensnitch-ui*.deb; sudo apt -f install
@@ -14,6 +20,8 @@ The reason for installing some dependencies using `pip` is that they are not alw
 
 
 You can download them from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
+
+***
 
 **These packages have been (briefly) tested on:**
  * Daemon (v1.0.0-rc5):
