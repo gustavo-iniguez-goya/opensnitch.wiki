@@ -10,7 +10,7 @@ The default action is to allow outgoing connections, so you can let it run for a
 
 ![](https://user-images.githubusercontent.com/2742953/85336893-bf651180-b4df-11ea-908e-6202e989a8ae.png)
 
-Once you know which are the common processes, IPs and hosts of your machine, you can start creating rules to deny or allow them. A common practice is to apply a rule of "Least privilege", i.e., block all by default and allow only those processes or connections that you want to.
+Once you know which are the common processes, IPs and hosts that your machine is connecting to, you can start creating rules to deny or allow them. A common practice is to apply a rule of "Least privilege", i.e., block all by default and allow only those processes or connections that you want to.
 
 ![](https://user-images.githubusercontent.com/2742953/85337070-136ff600-b4e0-11ea-838a-439366c70668.png)
 
@@ -27,4 +27,5 @@ Some others are not critical, but as part of the system they have their function
 ```
 /usr/libexec/colord-sane
 /usr/sbin/avahi-daemon
+/usr/libexec/dleyna-server-service
 ```
