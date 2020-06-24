@@ -46,3 +46,12 @@ Note: You can install the UI from the sources, using pip3, and it'll work in som
 
 
 ***
+
+### Uninstalling opensnitch
+
+**deb packages:**
+- `apt remove opensnitch python3-opensnitch-ui`
+
+**UI dependencies**
+
+- `pip3 uninstall grpcio-tools unicode_slugify pyinotify`
