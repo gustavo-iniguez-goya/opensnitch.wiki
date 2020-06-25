@@ -14,7 +14,7 @@ If you have installed it by double clicking on the pkgs, using a graphical insta
 
 > $ sudo dpkg -i `*opensnitch*deb`; sudo apt -f install
 
-See [issue #25](https://github.com/gustavo-iniguez-goya/opensnitch/issues/25) and [issue #16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) for additional information.
+See [issue #25](https://github.com/gustavo-iniguez-goya/opensnitch/issues/25), [issue #16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) and [issue #32](https://github.com/gustavo-iniguez-goya/opensnitch/issues/32) for additional information.
 
 --
 
