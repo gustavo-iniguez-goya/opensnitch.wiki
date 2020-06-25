@@ -4,7 +4,7 @@
 
 [opensnitchd does not start](#opensnitchd-does-not-start)
 
-[Kernel panic on >= 5.6.16](#kernel-panics)
+[Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
 
 ***
 
@@ -89,8 +89,8 @@ Fixed in 1.0.0rc10. If you still see this error open a new issue and [provide th
 
 ### Kernel panics
 
-Some users have reported kernel panics with kernel 5.6.16 ([#297](https://github.com/evilsocket/opensnitch/issues/297)) and other kernels([#41](https://github.com/gustavo-iniguez-goya/opensnitch/issues/41)). **deathtrip** found that the culprit in his/her case was a configuration of the Arch's linux-hardened kernel command line option. 
+Some users have reported kernel panics with kernel 5.6.16 ([#297](https://github.com/evilsocket/opensnitch/issues/297)) and other kernels([#41](https://github.com/gustavo-iniguez-goya/opensnitch/issues/41)). **deathtrip** found that the culprit in his/her case was a configuration of the Arch's [linux-hardened](https://www.archlinux.org/packages/extra/x86_64/linux-hardened/) kernel command line option. 
 
 Removing the following options from the kernel booting parameters solved the issue:
 
-`slab_nomerge slub_debug=FZP vsyscall=none module.sig_enforce=1 page_alloc.shuffle=1`
+`slab_nomerge, slub_debug=FZP and page_alloc.shuffle=1`
