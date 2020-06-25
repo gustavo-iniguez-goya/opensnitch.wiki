@@ -1,6 +1,6 @@
 **tl;dr**
 
-- _netlink_ does not return the connection we're querying for.
+- _netlink_ does not return the connection we're querying for, thus we can't search the PID.
 
 - the connection does not exist in `/proc/net/tcp|udp|udplite|`...
 
@@ -10,7 +10,7 @@
 
 ***
 
-In order to know what process opened a particular connection (in userspace), we need to know at least 4 things:
+In order to know what process opened a particular connection (in userspace), we need to perform at least 4 steps:
 
 1. Intercept the connection using iptables and redirect it to us.
 
@@ -38,41 +38,45 @@ In order to know what process opened a particular connection (in userspace), we 
 ### 1. Intercept the connection using iptables and redirect it to us.
 
 When a new connection is opened, 5 steps happen in the system (well, many more, but for simplicity sake):
-1. An application creates a socket() [0].
-2. A socket inode is allocated [1].
-3. The connection details are dumped to `ProcFS`.
-4. The connection travels through iptables.
+1. An application creates a socket() [[0]](#0---how-linux-creates-sockets).
+2. A socket Inode is allocated [[1]](#1---Demystifying-the-Linux-Kernel-Socket-File-Systems).
+3. The connection details are dumped to `ProcFS` [kernel procfs documentation](https://www.kernel.org/doc/html/latest/filesystems/proc.html?highlight=proc) [man](https://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html).
+4. The connection travels through iptables [[2]](#2---the-netfilter-framework).
 5. The connection leaves the system.
 
-By using the NFQUEUE iptables target, we can decide from userspace if deny or accept a connection. But when a connection is about to leave the system, we don't know the socket Inode nor the PID of the process who created it, thus we can't show the name of the process who created the connection to the user.
+When it is about to leave the system, we don't know the socket Inode nor the PID of the process who created it, thus we can't show the name of the process who created the connection to the user. What we only know is the connection details: source port/IP and destination port/IP (and usually the UID of the user who opened it).
 
-That's why we need to find it out using different mechanisms (asking the kernel via netlink, parsing /proc, ebpf...).
+That's why we need to find the PID using different mechanisms (asking the kernel via [netlink](#5---netlink-howto), parsing /proc, eBPF...).
 
-On the other hand, the path a new connection follows when it's created by a local process is as follow:
+We know that the path a new connection follows when it's created by a local process is as follow:
 
 socket() -> ::route decision:: -> <IPTABLES> (RAW chain)OUTPUT -> [conntrack module] -> (MANGLE chain)OUTPUT -> ::reroute if needed:: -> (NAT table)OUTPUT -> (FILTER table)OUTPUT -> (* table)POSTROUTING <IPTABLES>
 
-https://i.stack.imgur.com/YkwUi.png
+![](https://i.stack.imgur.com/YkwUi.png)
 
-By using iptables, we can intercept the outgoing connection and redirect it to a [netfilter queue](https://home.regit.org/netfilter-en/using-nfqueue-and-libnetfilter_queue/):
+If we use a [netfilter queue](https://home.regit.org/netfilter-en/using-nfqueue-and-libnetfilter_queue/), then we can redirect every connection to a queue:
 
 > iptables -t mangle -I OUTPUT -j NFQUEUE -m conntrack --ctstate NEW --queue-num 0
 
-In this case we only redirect NEW connections in the _mangle_ table. That means that we can access and use the information of connections statuses provided by the conntrack kernel module. [1]
+If we launch a process that listens on that queue, we can get the details of every NEW connection that is opened.
 
-nanoseconds prior to this point, a socket has been created by a local process, but it may be too late to get the socket Inode (if it's written to `/proc` at all) or the application can bypass that rule by crafting a special packet with an invalid state.
+So, we know that a connection is about to leave the system, and now we have the source port/ip and destination/port, how do we find out the PID of the process?
 
-One thing you can play with is, to add a rule to intercept connections in the RAW table:
-> iptables -t raw -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass
+**Notes:**
+> In this case we only redirect NEW connections in the _mangle_ table. That means that we can access and use the information of connections statuses provided by the conntrack kernel module. [[1]](#1---Demystifying-the-Linux-Kernel-Socket-File-Systems).
+>
+> nanoseconds prior to this point, a socket has been created by a local process, but it may be too late to get the socket Inode (if it's written to `/proc` at all) or the application can bypass that rule by crafting a special packet with an invalid state.
+>
+> One thing you can play with is, to add a rule to intercept connections in the RAW table:
+> > iptables -t raw -I OUTPUT -j NFQUEUE --queue-num 0 --queue-bypass
+>
+> Notice that at this point of the path, we can't know if a connection is NEW, ESTABLISHED or INVALID, so every packet is forwarded to opensnitch. That means that the performance may be degraded, using too much CPU. 
+>
+> But on the other hand, we're intercepting connections faster and earlier than on the MANGLE table, so maybe we can get processes faster and not miss them.
+>
+> You can also add the following rule (notice that we exclude ESTABLISHED state):
+> > iptables -t mangle -I OUTPUT -m conntrack --ctstate NEW,RELATED,INVALID,SNAT,DNAT -j NFQUEUE --queue-num 0 --queue-bypass
 
-Notice that at this point of the path, we can't know if a connection is NEW, ESTABLISHED or INVALID, so every packet is forwarded to opensnitch. That means that the performance may be degraded, using too much CPU. 
-
-But on the other hand, we're intercepting connections faster and earlier than on the MANGLE table, so maybe we can get processes faster and not miss them.
-
-You can also add the following rule (notice that we exclude ESTABLISHED state):
-> iptables -t mangle -I OUTPUT -m conntrack --ctstate NEW,RELATED,INVALID,SNAT,DNAT -j NFQUEUE --queue-num 0 --queue-bypass
-
-So, we know that a connection is about to leave the system, and we have the source port/ip and destination/port, how do we find out the PID of the process?
 
 #
 ### 2. Find the socket Inode of the connection (sockfs)
@@ -98,14 +102,14 @@ In this case, it's a UNIX socket, and the connection in this case is a Path to a
 
 
 
-So knowing that we can parse `/proc/net` for connections and inodes, when a new connection is redirected to us, we can search for it in `/proc/net/` because we know the source port, source IP, destination port and destination IP.
+So knowing that we can parse `/proc/net` for connections and inodes, when a new connection is redirected to our process, we can search for it in `/proc/net/` because we know the source port, source IP, destination port and destination IP.
 ```
 $ cat /proc/net/tcp
   sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode                                                     
    0: 0100007F:13AD 00000000:0000 0A 00000000:00000000 00:00000000 00000000  1000        0 18083222 1 ffff9a1677a8cec0 100 0 0 10 0
 ```
 
-Parsing `/proc` is easy and very straightforward. But it has its caveats, specially with UDP connections. In many ocassions, when you parse `/proc/net/udp` the connection is already gone.
+Parsing `/proc` is easy and very straightforward. But it has its caveats, specially with UDP connections. In many occasions, when you parse `/proc/net/udp` the connection is already gone. Not to mention, that hiding connections from ProcFS is a common practice by malware.
 
 So, what can we do? We can use `netlink` and `sock_diag`.
 
@@ -140,7 +144,20 @@ When we ask the kernel for a specific socket, it responds with a struct with the
            };
 ```
 
-So there it is, the inode. 
+So there it is, the inode. How do we query netlink for a particular connection? We can use the following struct with the details of the connection:
+
+```
+           struct inet_diag_sockid {
+               __be16  idiag_sport;
+               __be16  idiag_dport;
+               __be32  idiag_src[4];
+               __be32  idiag_dst[4];
+               __u32   idiag_if;
+               __u32   idiag_cookie[2];
+           };
+```
+
+The query is something like "ok netlink, give me the Inode of the connection net_diag_sockid{ diag_sport = 45678; diag_dport = 53; idiag_dst="1.1.1.1" }", and netlink will response with that connection details.
 
 However netlink does not always return a match (TODO: explain why), specially for UDP/broadcast connections.
 In these cases we can query just for the source port of the connection, which normally will return just one entry, and in some cases (ntp) it will return several inodes for the same srcPort:srcIP<->dstIP:dstPort connection.
@@ -173,7 +190,9 @@ One approach is to have a list of known PIDs, this is, a list of PIDs which have
 
 We listen asynchronously for PIDs which open sockets, and when a connection hits the NFQUEUE target and it's redirected to our process, we can get the Inode and search for the PID in a very small list of PIDs. That increase the chances to get the correct PID/process name.
 
-We can accomplish it using different methods:
+> Another trick is by sorting /proc entries by modified time. Processes that opened a socket will be at the top.
+
+We can also accomplish it using different methods:
 
 * **auditd:**
 > auditd  is the userspace component to the Linux Auditing System. It's responsible for writing audit records to the disk
@@ -209,18 +228,29 @@ TODO
 
 **References:**
 
-[0] How Linux creates sockets - https://ops.tips/blog/how-linux-creates-sockets/
+##### 0 - How Linux creates sockets
+https://ops.tips/blog/how-linux-creates-sockets/
 
-[1] Demystifying the Linux Kernel Socket File Systems (Sockfs) - http://www.voidcn.com/article/p-kxdmdjfh-zd.html
+##### 1 - Demystifying the Linux Kernel Socket File Systems
+http://www.voidcn.com/article/p-kxdmdjfh-zd.html
 
-[2] https://people.netfilter.org/pablo/docs/login.pdf
+##### 2 - The netfilter framework
+https://people.netfilter.org/pablo/docs/login.pdf
 
-[3] https://sock-raw.org/papers/sock_raw
+##### 3 - RAW sockets
+https://sock-raw.org/papers/sock_raw
 
-[4] https://ops.tips/blog/how-linux-creates-sockets/
+##### 4 - netlink howto
+https://lwn.net/Articles/208755/
 
-[5] netlink howto https://lwn.net/Articles/208755/
+##### 5 - Linux kernel networking overview
+https://linux-kernel-labs.github.io/refs/heads/master/labs/networking.html#
 
-[6] https://linux-kernel-labs.github.io/refs/heads/master/labs/networking.html#
+##### 7 - Simple UDP Server
+https://kernelnewbies.org/Simple_UDP_Server
 
-[7] https://kernelnewbies.org/Simple_UDP_Server
+##### 8 - Disco Wall source code, an Android Firewall using NFQUEUE
+https://github.com/T7o7heVV/DiscoWall
+
+##### 9 - DiscoWall: Design And Implementation Of A Firewall For Android Phones
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.705.2552&rep=rep1&type=pdf
