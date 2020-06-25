@@ -10,7 +10,7 @@ Some examples:
 
 - Filtering by several ports using this regex: 
 
-    `[x] To this port: (53|80|443)`
+    `[x] To this port: ^(53|80|443)$`
 
     targets ports 53 OR 80 OR 443.
 
