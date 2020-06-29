@@ -1,10 +1,13 @@
 [GUI crash/exception/does not show up](#GUI-crash-exception-or-does-not-show-up)
 
+[GUI size problems on 4k monitors](#GUI-size-problems-on-4k-monitors)
+
 [OpenSnitch icon doesn't show up on gnome-shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
 
 [opensnitchd does not start](#opensnitchd-does-not-start)
 
 [Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
+
 
 ***
 
@@ -38,6 +41,12 @@ For ArchLinux/Manjaro users this worked:
 > installed was from AUR python-unicode-slugify-git r43.b696c37-1
 
 > removed it and installed python-unicode-slugify 0.1.3-1.
+
+--
+
+### GUI size problems on 4k monitors
+
+Some users have reported issues displaying the GUI on 4k monitors. See [#43](https://github.com/gustavo-iniguez-goya/opensnitch/issues/43) for more information.
 
 --
 
