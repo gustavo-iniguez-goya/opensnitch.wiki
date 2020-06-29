@@ -94,3 +94,5 @@ Some users have reported kernel panics with kernel 5.6.16 ([#297](https://github
 Removing the following options from the kernel booting parameters solved the issue:
 
 `slab_nomerge, slub_debug=FZP and page_alloc.shuffle=1`
+
+On Debian with kernel 5.7.0, remove `slub_debug=FZP` if you have it configured.
