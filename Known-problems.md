@@ -48,6 +48,16 @@ For ArchLinux/Manjaro users this worked:
 
 Some users have reported issues displaying the GUI on 4k monitors. See [#43](https://github.com/gustavo-iniguez-goya/opensnitch/issues/43) for more information.
 
+Setting these variables may help:
+
+```
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export QT_SCREEN_SCALE_FACTORS=1 (or 1.25, 1.5, 2, ...)
+```
+
+In case of multiple displays:
+`export "QT_SCREEN_SCALE_FACTORS=1;1"`
+
 --
 
 ### OpenSnitch icon does not show up on gnome-shell
