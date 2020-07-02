@@ -1,6 +1,6 @@
 **tl;dr**
 
-- _netlink_ does not return the connection we're querying for, thus we can't search the PID.
+- _netlink_ does not return the connection we're querying for, thus we can't search for the PID.
 
 - the connection does not exist in `/proc/net/tcp|udp|udplite|`...
 
@@ -37,7 +37,7 @@ In order to know what process opened a particular connection (in userspace), we 
 # 
 ### 1. Intercept the connection using iptables and redirect it to us.
 
-When a new connection is opened, 5 steps happen in the system (well, many more, but for simplicity sake):
+When a new connection is opened, 5 steps happen in the system (well, [many more](https://makelinux.github.io/kernel/map/), but for simplicity sake):
 1. An application creates a socket() [[0]](#0---how-linux-creates-sockets).
 2. A socket Inode is allocated [[1]](#1---Demystifying-the-Linux-Kernel-Socket-File-Systems).
 3. The connection details are dumped to `ProcFS` [kernel procfs documentation](https://www.kernel.org/doc/html/latest/filesystems/proc.html?highlight=proc) [man](https://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html).
@@ -254,3 +254,6 @@ https://github.com/T7o7heVV/DiscoWall
 
 ##### 9 - DiscoWall: Design And Implementation Of A Firewall For Android Phones
 http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.705.2552&rep=rep1&type=pdf
+
+##### 10 - A deep dive into iptables and netfilter architecture
+https://www.digitalocean.com/community/tutorials/a-deep-dive-into-iptables-and-netfilter-architecture
