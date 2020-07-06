@@ -2,7 +2,7 @@
 
 [GUI size problems on 4k monitors](#GUI-size-problems-on-4k-monitors)
 
-[OpenSnitch icon doesn't show up on gnome-shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
+[OpenSnitch icon doesn't show up on Gnome-Shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
 
 [opensnitchd does not start](#opensnitchd-does-not-start)
 
@@ -60,11 +60,14 @@ In case of multiple displays:
 
 --
 
-### OpenSnitch icon does not show up on gnome-shell
+### OpenSnitch icon does not show up on Gnome-Shell
 
-On gnome-shell3, the systray icon doesn't show up. Some recommend installing [gnome-shell-extension-appindicator](https://extensions.gnome.org/extension/615/appindicator-support/),[desktop-icons,top-icons], but none of them works (as of today: 23/02/2020, on Debian 10/sid).
+On Gnome-Shell >= 3.16, systray icons have been removed. You have to install the extension [gnome-shell-extension-appindicator](https://extensions.gnome.org/extension/615/appindicator-support/) to get them back.
 
-If you know how to fix this problem, open a bug indicating the workaround, or send a PR.
+1. Download latest version - https://github.com/ubuntu/gnome-shell-extension-appindicator/releases
+2. Install it with your regular user: `gnome-extensions install gnome-shell-extension-appindicator-v33.zip`
+
+See this comment/issue for more information: [#44](https://github.com/gustavo-iniguez-goya/opensnitch/issues/44#issuecomment-654373737)
 
 --
 
