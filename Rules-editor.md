@@ -30,11 +30,13 @@ Some examples:
 
     `[x] From this executable: /usr/bin/python[0-9\.]*$`
 
-     Modified ping binaries:
+     Case insensitive rules:
 
     `[x] From this executable: (?i:.*ping)`
      
      ![](https://user-images.githubusercontent.com/2742953/85209253-aa994a00-b336-11ea-87d9-a7a650510b6b.png)
+
+
 
 See these issues for some discussions: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31)
 
