@@ -1,4 +1,7 @@
 **tl;dr**
+- a process is opening connections too fast (nmap for example, firefox sometimes...).
+
+- the system has a high load and we're unable to find the process in time.
 
 - _netlink_ does not return the connection we're querying for, thus we can't search for the PID.
 
