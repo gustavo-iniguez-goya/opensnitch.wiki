@@ -1,5 +1,7 @@
 [GUI crash/exception/does not show up](#GUI-crash-exception-or-does-not-show-up)
 
+[no icons on the GUI](#no-icons-on-the-GUI)
+
 [GUI size problems on 4k monitors](#GUI-size-problems-on-4k-monitors)
 
 [OpenSnitch icon doesn't show up on Gnome-Shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
@@ -43,6 +45,10 @@ For ArchLinux/Manjaro users this worked:
 > removed it and installed python-unicode-slugify 0.1.3-1.
 
 --
+
+### No icons on the GUI
+
+Be sure that you have properly set the icon theme of your Window Manager. [More information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/53#issuecomment-671419790)
 
 ### GUI size problems on 4k monitors
 
