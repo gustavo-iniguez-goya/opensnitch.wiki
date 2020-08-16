@@ -1,5 +1,10 @@
 ### Installation using DEB packages
 
+
+**tl;dr**
+
+> $ sudo dpkg -i opensnitch*.deb python-opensnitch-ui*.deb; sudo apt -f install
+
 **Note:**
 This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
 
@@ -12,10 +17,6 @@ If you still don't want to install those pip packages, you'll need to install th
 ```
 $ sudo apt install python3-grpcio python3-protobuf python3-slugify
 ```
-
-**tl;dr**
-
-> $ sudo dpkg -i opensnitch*.deb python-opensnitch-ui*.deb; sudo apt -f install
 
 * On Ubuntu you may need to add _universe_ repositories.
 * If you install them using a graphical installer and fails, launch a terminal and type the above commands. See the [common errors](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems) for more information.
