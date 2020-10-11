@@ -10,6 +10,7 @@
 
 [Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
 
+[Could not open socket to kernel: Address family not supported by protocol](#Address-family-not-supported)
 
 ***
 
@@ -114,6 +115,10 @@ Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opens
 Fixed in 1.0.0rc10. If you still see this error open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
 
 ***
+
+### Address family not supported
+
+[See this issue for more information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/52)
 
 ### Kernel panics
 
