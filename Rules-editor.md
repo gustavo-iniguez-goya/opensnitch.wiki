@@ -36,9 +36,10 @@ Some examples:
      
      ![](https://user-images.githubusercontent.com/2742953/85209253-aa994a00-b336-11ea-87d9-a7a650510b6b.png)
 
+- Filter LAN IPs or multiple ranges:
+     ^(127\..*|172\..*|192.168\..*|10\..*)$
 
-
-See these issues for some discussions: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31)
+See these issues for some discussions: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31), [#73](https://github.com/gustavo-iniguez-goya/opensnitch/issues/73)
 
 **Note:** Don't use , to specify domains, IPs, etc. It's not supported. For example this won't work:
 
@@ -59,6 +60,10 @@ However you can use negated chars classes. For example, block all outgoing conne
 `[x] Action: deny`
 
 `[x] To this destination IP: [^:127.0.0.1:]`
+
+
+***
+
 
 **Unconditionally blocking lists**
 
