@@ -6,11 +6,14 @@
 
 [OpenSnitch icon doesn't show up on Gnome-Shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
 
-[opensnitchd does not start](#opensnitchd-does-not-start)
+[opensnitchd/daemon does not start](#opensnitchd-does-not-start):
+* Error while creating queue #0: Error binding to queue: operation not permitted.
+* Error while enabling probe descriptor for opensnitch_exec_probe: write /sys/kernel/debug/tracing/kprobe_events: no such file or directory
+* Error while creating queue #0: Error binding to queue: operation not permitted.
+* Error opening Queue handle: protocol not supported
+* Could not open socket to kernel: Address family not supported by protocol (IPv6)
 
 [Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
-
-[Could not open socket to kernel: Address family not supported by protocol](#Address-family-not-supported)
 
 ***
 
@@ -109,16 +112,29 @@ Starting from version [v1.0.0-rc3](https://github.com/gustavo-iniguez-goya/opens
 
 ---
 
-**Another possible error**
+**Error while creating queue #0: Error binding to queue: operation not permitted**
 > [2020-06-13 17:07:34]  !!!  Error while creating queue #0: Error binding to queue: operation not permitted.
 
 Fixed in 1.0.0rc10. If you still see this error open a new issue and [provide the following information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/18#issuecomment-643661484)
 
 ***
 
-### Address family not supported
+**Address family not supported**
 
 [See this issue for more information](https://github.com/gustavo-iniguez-goya/opensnitch/issues/52)
+
+***
+
+**Error opening Queue handle: protocol not supported**
+> [2020-10-09 19:11:15]  !!!  Error while creating queue #0: Error opening Queue handle: protocol not supported
+
+Check that you have the needed iptables modules loaded: nfnetlink, nfnetlink_queue and x_tables.
+
+`# lsmod | grep nfnetlink`
+
+See this issue [#71](https://github.com/gustavo-iniguez-goya/opensnitch/issues/71) for more information.
+
+***
 
 ### Kernel panics
 
