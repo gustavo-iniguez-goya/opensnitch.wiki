@@ -7,6 +7,7 @@ Make sure you have a correctly configured **Go >= 1.13** environment (it also ma
 sudo apt-get install git golang libnetfilter-queue-dev libpcap-dev protobuf-compiler python3-pip
 go get github.com/golang/protobuf/protoc-gen-go
 go get -u github.com/golang/dep/cmd/dep
+export GOPATH=~/go #you may want to change this is your GOPATH is different
 cd $GOPATH/src/github.com/golang/dep
 ./install.sh
 export PATH=$PATH:$GOPATH/bin
