@@ -1,10 +1,10 @@
 ### Installation from sources
 
-Make sure you have a correctly configured **Go >= 1.8** environment, that the `$GOPATH` environment variable is defined and then:
+Make sure you have a correctly configured **Go >= 1.13** environment (it also may work with >= 1.11), that the `$GOPATH` environment variable is defined and then:
 
 ```bash
 # install dependencies
-sudo apt-get install git libnetfilter-queue-dev libpcap-dev protobuf-compiler python3-pip
+sudo apt-get install git golang libnetfilter-queue-dev libpcap-dev protobuf-compiler python3-pip
 go get github.com/golang/protobuf/protoc-gen-go
 go get -u github.com/golang/dep/cmd/dep
 cd $GOPATH/src/github.com/golang/dep
