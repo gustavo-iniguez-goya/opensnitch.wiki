@@ -1,5 +1,7 @@
 ### Installation from sources
 
+(tested on Debian sid and Ubuntu 20. It may fail on other distributions.)
+
 Make sure you have a correctly configured **Go >= 1.13** environment (it also may work with >= 1.11), that the `$GOPATH` environment variable is defined and then:
 
 ```bash
@@ -40,13 +42,14 @@ As of v1.0.0-rc2 version, it has been tested on Debian >= 8, Ubuntu >= 14, Fedor
 
 **UI**
 
+**Note:** If you run into troubles installing the UI from the sources, either use the deb/rpm packages to resolve the dependencies or install the needed packages from your distribution package manager (especially pyqt5).
+
 The user interface is a Python 3 software running as a `gRPC` server on a unix socket, in order to install its dependencies type the following:
 
     cd ui
     sudo pip3 install -r requirements.txt
 
-You will also need to install the package `python-pyqt5` for your system (if anyone finds a way to make this work from 
-the `requirements.txt` file feel free to send a PR).
+If pip fails installing pyqt5, try changing the pyqt5 version in `requirements.txt` to install pyqt5==5.10 or other version that work for you.
 
 The UI is pip installable itself:
 
