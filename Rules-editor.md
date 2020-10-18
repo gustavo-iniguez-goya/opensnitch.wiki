@@ -6,6 +6,8 @@ Rules can be edited from the GUI, by clicking on the name of the rule:
 
 Each field can be literal or a regex expression.
 
+Since 19/10/2020, all rules comparison are case-insensitive for destination host, process path and process arguments.
+
 Some examples:
 
 - Filtering by several ports using this regex: 
