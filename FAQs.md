@@ -33,3 +33,10 @@ But not only that, because as we don't intercept ICMP, IGMP or SCTP (among other
 If you need to allow this kind of traffic, you can add a rule directly to iptables/nftables:
 
 `iptables -t mangle -I OUTPUT -p icmp -j ACCEPT`
+
+**In which order does opensnitch check configured rules?**
+
+As of version 1.0.1, there's no order to check the rules, it's random per each connection.
+
+See this issue for more information regarding this question: [#36](https://github.com/gustavo-iniguez-goya/opensnitch/issues/36)
+
