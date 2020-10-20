@@ -4,17 +4,18 @@ After installing opensnitch, the daemon will start intercepting connections and 
 
 When you open the GUI, you'll see all the connections and processes that has intercepted, and it'll prompt you to allow or deny new outgoing connections.
 
-![](https://user-images.githubusercontent.com/2742953/85336695-55e50300-b4df-11ea-86d5-b70b78fd7896.png)
+![](https://user-images.githubusercontent.com/2742953/85336893-bf651180-b4df-11ea-908e-6202e989a8ae.png)
 
 The default action is to allow outgoing connections, so you can let it run for a while (hours, days, weeks), and observe what your machine is doing.
 
-![](https://user-images.githubusercontent.com/2742953/85336893-bf651180-b4df-11ea-908e-6202e989a8ae.png)
+![](https://user-images.githubusercontent.com/2742953/85336695-55e50300-b4df-11ea-86d5-b70b78fd7896.png)
 
-Once you know which are the common processes, IPs and hosts that your machine is connecting to, you can start creating rules to deny or allow them. A common practice is to apply a rule of "Least privilege", i.e., block all by default and allow only those processes or connections that you want to.
-
-![](https://user-images.githubusercontent.com/2742953/85337070-136ff600-b4e0-11ea-838a-439366c70668.png)
+Once you know which are the common processes, IPs and hosts that your machine is connecting to, you can start creating rules to deny or allow them. 
+A common practice is to apply a rule of "Least privilege", i.e., block all by default and allow only those processes or connections that you want to.
 
 ![](https://user-images.githubusercontent.com/2742953/85337403-b294ed80-b4e0-11ea-8c65-d8251c6af25b.png)
+
+![](https://user-images.githubusercontent.com/2742953/85337070-136ff600-b4e0-11ea-838a-439366c70668.png)
 
 Some processes are part of the GNU/Linux system, and critical to the well functioning of it. Some of these processes are:
 ```
