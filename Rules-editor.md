@@ -16,19 +16,25 @@ Some examples:
 
     targets ports 53 OR 80 OR 443.
 
-    `[x] To this port: 555[12345]`
+    `[x] To this port: ^555[12345]$`
 
     targets ports 5551, 5552, 5553, 5554 OR 5555.
 
-- Filtering exact domain, and nothing else: `[x] To this host: github.com`
+- Filtering an exact domain, and nothing else: `[x] To this host: github.com`
 - Filtering a domain and its subdomains: `[x] To this host: .*\.github.com`
 - Filtering an executable path: 
 
     `[x] From this executable: /usr/bin/python3`
+     
+    (/usr/bin/python3.6/3.7/3.8/etc won't match this rule)
 
+- Blocking connections made by executables launched from /tmp:
+    
+    `Action:                   Deny`
 
-- Filtering an executable path with regexp:
-     Any python binary in /usr/bin/:
+    `[x] From this executable: /tmp/.*`
+
+- Filtering an executable path with regexp, for example any python binary in /usr/bin/:
 
     `[x] From this executable: /usr/bin/python[0-9\.]*$`
 
