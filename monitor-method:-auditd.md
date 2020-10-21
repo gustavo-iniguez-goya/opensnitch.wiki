@@ -20,7 +20,14 @@ mar 08 18:37:48 ono-sendai audit: CWD cwd="/tmp"
 mar 08 18:37:48 ono-sendai audit: SOCKADDR saddr=01002FF2756E2F7FF573613030302F343435627573
 ```
 
-More information on this system:
+**Possible errors:**
+
+* `AuditReader: auditd error%!(EXTRA *net.OpError=read unix @->/var/run/audispd_events: use of closed network connection)`
+  
+   You need to restart auditd (service auditd restart)
+
+
+**More information on this system:**
 
 Audit event fields:
 https://github.com/linux-audit/audit-documentation/blob/master/specs/fields/field-dictionary.csv
