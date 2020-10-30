@@ -3,7 +3,7 @@
 
 **tl;dr**
 
-> $ sudo dpkg -i opensnitch*.deb python-opensnitch-ui*.deb; sudo apt -f install
+> $ sudo dpkg -i opensnitch*.deb python3-opensnitch-ui*.deb; sudo apt -f install
 
 **Note:**
 This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
