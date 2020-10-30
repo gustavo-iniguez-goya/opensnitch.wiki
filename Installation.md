@@ -40,7 +40,7 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
  * Window Managers:
    - Cinnamon
    - KDE
-   - Gnome-Shell (NOTE: on >= 3.30 [and maybe others] there's no systray icon)
+   - Gnome-Shell (no systray icon? [see this for information](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems#OpenSnitch-icon-does-not-show-up-on-gnome-shell))
    - Xfce
 
 Note: You can install the UI from the sources, using pip3, and it'll work in some more distributions. Not in Fedora <= 29 due to lack of PyQt5 libraries.
