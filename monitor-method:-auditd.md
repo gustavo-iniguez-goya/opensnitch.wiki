@@ -3,13 +3,13 @@ In order to use auditd to get the name of a process which is opening a new conne
 On Debian/Ubuntu:
 
 * apt install auditd audispd_plugins
-* enable af_unix plugin /etc/audisp/plugins.d/af_unix.conf (active = yes)
-* add a test rule: auditctl -a always,exit -F arch=b64 -S socket,connect,execve -k test
-  * increase /etc/audisp/audispd.conf q_depth if there're dropped events)
-  * set write_logs to no if you don't need/want audit logs to be stored in the disk.
+* enable af_unix plugin `/etc/audisp/plugins.d/af_unix.conf` (active = yes)
+* add a test rule: `auditctl -a always,exit -F arch=b64 -S socket,connect,execve -k test`
+  * increase `/etc/audisp/audispd.conf` q_depth if there're dropped events: q_depth = 4096)
+  * set `write_logs` to no if you don't need/want audit logs to be stored in the disk.
 
 * read messages from the pipe to verify that it's working:
-  socat unix-connect:/var/run/audispd_events stdio
+  `socat unix-connect:/var/run/audispd_events stdio`
    
   You'll see lot of messages like these ones:
 ```
