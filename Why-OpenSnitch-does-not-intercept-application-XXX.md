@@ -84,11 +84,11 @@ So, we know that a connection is about to leave the system, and now we have the 
 #
 ### 2. Find the socket Inode of the connection (sockfs)
 
-In order to identify a connection we need an Inode. Basically because there's no way to get the PID directly. If you realize, we're going backwards, undoing what the kernel did (sys_socket() -> sock_create() -> sock_alloc() -> sock_alloc_inode() -> <iptables>).
+In order to identify a connection we need an Inode. Basically because there's no way to get the PID directly (without using eBPF). If you realize, we're going backwards, undoing what the kernel did (sys_socket() -> sock_create() -> sock_alloc() -> sock_alloc_inode() -> <iptables>).
 
 What we know at this point?
 
-Socket Inodes are written to `/proc/<PID>/fd/` (and `/proc/<PID>/task/<TID>/fd/`). The files written there are symlinks (not exactly, but neverminds now), and points to the type of object it points to, for example:
+Socket Inodes are written to `/proc/<PID>/fd/` (and `/proc/<PID>/task/<TID>/fd/`). The files written there are symlinks (not exactly, but neverminds now), and point to the type of object it points to, for example:
 ```
 $ ls -l /proc/1/fd/
 lrwx------. 1 root root 64 mar  8 16:37 99 -> 'socket:[18403475]'
