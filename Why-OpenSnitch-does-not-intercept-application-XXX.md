@@ -11,6 +11,8 @@
 
 - the PID entry does not exist under `/proc/`
 
+Some discussions you may want to read: [#10](https://github.com/gustavo-iniguez-goya/opensnitch/issues/10#issuecomment-608428026) and [#84](https://github.com/gustavo-iniguez-goya/opensnitch/issues/84#issuecomment-721663451)
+
 ***
 
 In order to know what process opened a particular connection (in userspace), we need to perform at least 4 steps:
