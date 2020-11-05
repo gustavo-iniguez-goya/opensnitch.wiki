@@ -59,7 +59,7 @@ socket() -> ::route decision:: -> <IPTABLES> (RAW chain)OUTPUT -> [conntrack mod
 
 If we use a [netfilter queue](https://home.regit.org/netfilter-en/using-nfqueue-and-libnetfilter_queue/), then we can redirect every connection to a queue:
 
-> iptables -t mangle -I OUTPUT -j NFQUEUE -m conntrack --ctstate NEW --queue-num 0
+> iptables -t mangle -I OUTPUT -m conntrack --ctstate NEW -j NFQUEUE --queue-num 0 --queue-bypass
 
 If we launch a process that listens on that queue, we can get the details of every NEW connection that is opened.
 
