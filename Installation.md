@@ -36,6 +36,7 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
    - Debian >= 9
    - Ubuntu >= 16.x
    - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel`)
+   - MX Linux: you need to install: `apt-get install python3-dev python3-wheel`
 
  * Window Managers:
    - Cinnamon
