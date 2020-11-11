@@ -8,10 +8,12 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
    "updated": "2018-04-07T14:13:27.904060088+02:00",
    "name": "deny-simple-www-google-analytics-l-google-com",
    "enabled": true,
+   "precedence": false,
    "action": "deny",
    "duration": "always",
    "operator": {
      "type": "simple",
+     "sensitive": false,
      "operand": "dest.host",
      "data": "www-google-analytics.l.google.com"
    }
@@ -24,6 +26,7 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
 | update           | UTC date and time of the last update. |
 | name             | The name of the rule. |
 | enabled          | Use to temporarily disable and enable rules without moving their files. |
+| precedence       | true or false. Sets if a rule take precedence |
 | action           | Can be `deny` or `allow`. |
 | duration         | For rules persisting on disk, this value is default to `always`. |
 | operator.type    | Can be `simple`, in which case a simple `==` comparison will be performed, or `regexp` if the `data` field is a regular expression to match. |
@@ -33,6 +36,7 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
 | |*`process.command` (full command line, including path and arguments)|
 | |*`provess.env.ENV_VAR_NAME` (use the value of an environment variable of the process given its name)
 | |*`user.id` (UID)|
+| |*`protocol`|
 | |*`dest.ip` |
 | |*`dest.host` |
 | |* `dest.port`. |
