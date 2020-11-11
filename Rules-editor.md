@@ -2,15 +2,28 @@ Rules can be edited from the GUI, by clicking on the name of the rule:
 
 ![image](https://user-images.githubusercontent.com/2742953/82753008-95c2a880-9dc2-11ea-8c6a-23e1ce0f3aa4.png)
 
-![image](https://user-images.githubusercontent.com/2742953/82752940-fd2c2880-9dc1-11ea-82df-55015e6c049e.png)
+![image](https://user-images.githubusercontent.com/2742953/98868147-f8425a80-246f-11eb-99b4-5d441b5d5b95.png)
+
+(Since v1.2.0, all rules comparison are case-insensitive by the default for destination host, process path and process arguments.)
+
+
+#### Parameters
+
+[x] Enable - Enables or disables the rule.
+
+[x] Priority -  Indicates that this rule has precedence over the rest.
+
+[x] Case sensitive - Make the comparison case-sensitive for ALL fields.
+
+[x] Duration - Always writes the rule to disk.
+
+---
 
 Each field can be literal or a regex expression.
 
-Since 19/10/2020, all rules comparison are case-insensitive for destination host, process path and process arguments.
-
 Some examples:
 
-- Filtering by several ports using this regex: 
+- Filtering by multiple ports: 
 
     `[x] To this port: ^(53|80|443)$`
 
@@ -20,23 +33,33 @@ Some examples:
 
     targets ports 5551, 5552, 5553, 5554 OR 5555.
 
-- Filtering an exact domain, and nothing else: `[x] To this host: github.com`
-- Filtering a domain and its subdomains: `[x] To this host: .*\.github.com`
+- Filtering by an exact domain, and nothing else: `[x] To this host: github.com` (will match only github.com, not www.github.com, etc)
+- Filtering by a domain and its subdomains: `[x] To this host: .*\.github.com`
 - Filtering an executable path: 
 
     `[x] From this executable: /usr/bin/python3`
      
-    (/usr/bin/python3.6/3.7/3.8/etc won't match this rule)
+    (warning: /usr/bin/python3.6/3.7/3.8/etc won't match this rule)
+
+- Allow common system commands:
+  ```
+  Name: 000-allow-system-cmds
+  Action: Allow
+  [x] Priority rule
+  [x] From this executable: ^(/usr/sbin/ntpd|/lib/systemd/systemd-timesyncd|/usr/bin/xbrlapi|/usr/bin/dirmngr)$
+  [x] To this port: ^(53|123)$
+  [x] From this User ID: ^(0|115|118)$
+  ```
 
 - Blocking connections made by executables launched from /tmp:
-    
-    `Action:                   Deny`
-
-    `[x] From this executable: /tmp/.*`
+    ```
+    Action:                   Deny
+    [x] From this executable: /tmp/.*
+    ```
 
 - Filtering an executable path with regexp, for example any python binary in /usr/bin/:
 
-    `[x] From this executable: /usr/bin/python[0-9\.]*$`
+    `[x] From this executable: ^/usr/bin/python[0-9\.]*$`
 
      Case insensitive rules:
 
@@ -44,12 +67,12 @@ Some examples:
      
      ![](https://user-images.githubusercontent.com/2742953/85209253-aa994a00-b336-11ea-87d9-a7a650510b6b.png)
 
-- Filter LAN IPs or multiple ranges:
+- Filtering LAN IPs or multiple ranges:
      ^(127\..*|172\..*|192.168\..*|10\..*)$
 
-See these issues for some discussions: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31), [#73](https://github.com/gustavo-iniguez-goya/opensnitch/issues/73)
+See these issues for some discussions and more examples: [#17](https://github.com/gustavo-iniguez-goya/opensnitch/issues/17), [#31](https://github.com/gustavo-iniguez-goya/opensnitch/issues/31), [#73](https://github.com/gustavo-iniguez-goya/opensnitch/issues/73)
 
-**Note:** Don't use , to specify domains, IPs, etc. It's not supported. For example this won't work:
+**Note:** Don't use "," to specify domains, IPs, etc. It's not supported. For example this won't work (it could be added if you complain loud enough):
 
 > [x] To this host: www.example.org, www.test.me
 
