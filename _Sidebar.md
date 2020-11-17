@@ -4,6 +4,7 @@
    1. [Monitor method: audit](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/monitor-method:-auditd)
    2. [Rules](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Rules)
    3. [Rules editor](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Rules-editor)
+   4. [System rules](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/System-rules)
 4. [Compilation](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Compilation)
    1. [Cross-compilation for arm](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Cross-compilation)
    2. [Building packages with pbuilder](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Building-packages-with-pbuilder)
