@@ -24,9 +24,9 @@ In order to allow this type of traffic, you can add a rule like this (notice tha
 }
 ```
 
-In this case we allow GRE traffic (`-p gre`) to allow PPTP connections, or you can allow traffic point to point (`-p udp --dport 1194`). Whatever you can do with iptables.
+In this case we allow **GRE traffic** (`-p gre`) to allow **PPTP** connections, or you can allow traffic point to point (`-p udp --dport 1194`). Whatever you can do with iptables.
 
-Besides this, some services like OpenVPN uses ICMP to keep the tunnel up. Needless to say that [ICMP is very important for network communications](https://tools.ietf.org/html/rfc1191):
+Besides this, some services like **OpenVPN** uses **ICMP** to keep the tunnel up. Needless to say that [ICMP is very important for network communications](https://tools.ietf.org/html/rfc1191):
 
 ```
 {
