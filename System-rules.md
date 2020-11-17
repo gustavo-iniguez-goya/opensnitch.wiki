@@ -85,6 +85,9 @@ Some more examples:
 }
 ```
 
+The list of protocols you can allow or deny are in the file `/etc/protocols`
+
+
 In future versions you will be able to configure these rules from the GUI, but for now you have to add the rules to this file.
 
 If you need or want a GUI, or you'd like to have more control on the rules, maybe you should try UFW, FwBuilder and the like.
