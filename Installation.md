@@ -9,14 +9,12 @@
 
 This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
 
-You can opt out to not install extra UI packages with pip, but the compatibility with the system python3-grpcio packages is not ensured.
-
 ---
 
 
 The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x). Moreover, Ubuntu 20.04 python3-grpcio (version 1.16.1) differs from official 1.16.x that causes some working problems. 
 
-If you still don't want to install those pip packages, you'll need to install the following:
+If you still don't want to install those pip packages, you'll need to install the following packages:
 ```
 $ sudo apt install python3-grpcio python3-protobuf python3-slugify
 ```
@@ -26,6 +24,9 @@ $ sudo apt install python3-grpcio python3-protobuf python3-slugify
 
 
 You can download them from the [release](https://github.com/gustavo-iniguez-goya/opensnitch/releases) section.
+
+**Note:**
+Select the right package for your architecture: `$(uname -m) == x86_64` -> opensnitch*...**amd64**.deb, `$(uname -m) == armhf` -> opensnitch*...**arhmf**.deb, etc.
 
 ***
 
@@ -56,6 +57,7 @@ Note: You can install the UI from the sources, using pip3, and it'll work in som
 
 **deb packages:**
 - `apt remove opensnitch python3-opensnitch-ui`
+  * remove `/etc/opensnitchd/` after that: `rm -rf /etc/opensnitchd/`
 
 **UI dependencies**
 
