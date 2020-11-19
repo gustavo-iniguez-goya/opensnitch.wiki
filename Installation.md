@@ -6,7 +6,10 @@
 > $ sudo dpkg -i opensnitch*.deb python3-opensnitch-ui*.deb; sudo apt -f install
 
 **Note:**
+
 This packages are provided to you in the aim of being useful and ease the installation. They have some no-no's (like calling pip on post install scripts), and apart from that don't expect them to be bug free or lintian errors/warnings free.
+
+You can opt out to not install extra UI packages with pip, but the compatibility with the system python3-grpcio packages is not ensured.
 
 ---
 
@@ -35,7 +38,7 @@ You can download them from the [release](https://github.com/gustavo-iniguez-goya
  * UI (v1.0.0-rc4):
    - Debian >= 9
    - Ubuntu >= 16.x
-   - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel`)
+   - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel python3-slugify`)
    - MX Linux: you need to install: `apt-get install python3-dev python3-wheel`
 
  * Window Managers:
