@@ -41,6 +41,7 @@ Select the right package for your architecture: `$(uname -m) == x86_64` -> opens
    - Ubuntu >= 16.x
    - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel python3-slugify`)
    - MX Linux: you need to install: `apt-get install python3-dev python3-wheel`
+   - Pop OS: if you find that opensnitch is not behaving correctly (it slowdown your system for some reason), reinstall it using the one-liner above. It seems that there're troubles installing it using `eddy`.
 
  * Window Managers:
    - Cinnamon
