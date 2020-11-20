@@ -33,21 +33,27 @@ Select the right package for your architecture: `$(uname -m) == x86_64` -> opens
 **These packages have been (briefly) tested on:**
  * Daemon (v1.0.0-rc5):
    - RedHat Enterprise >= 7.0
+   - CentOS 8.x
+   - Fedora >= 24
    - Debian >= 8
    - LinuxMint >= 18
    - Ubuntu >= 16 (works also on 14.04, but it lacks upstart service file. **dpkg must be at least .1.17.x**)
+   - OpenSuse
+   - Pop!_OS
+   - MX Linux 19.x
  * UI (v1.0.0-rc4):
    - Debian >= 9
    - Ubuntu >= 16.x
    - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel python3-slugify`)
    - MX Linux: you need to install: `apt-get install python3-dev python3-wheel`
-   - Pop OS: if you find that opensnitch is not behaving correctly (it slowdown your system for some reason), reinstall it using the one-liner above. It seems that there're troubles installing it using `eddy`.
+   - Pop!_OS: if you find that opensnitch is not behaving correctly (it slowdowns your system for some reason), reinstall it using the one-liner above. It seems that there're troubles installing it using `eddy`.
 
  * Window Managers:
    - Cinnamon
    - KDE
    - Gnome-Shell (no systray icon? [see this for information](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems#OpenSnitch-icon-does-not-show-up-on-gnome-shell))
    - Xfce
+   - i3
 
 Note: You can install the UI from the sources, using pip3, and it'll work in some more distributions. Not in Fedora <= 29 due to lack of PyQt5 libraries.
 
