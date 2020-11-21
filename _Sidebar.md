@@ -1,6 +1,7 @@
 1. [Installation](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Installation)
 2. [Getting started](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Getting-started)
-   1. [Process monitor dialog](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Process-monitor-dialog)
+   1. Statistics window
+   2. [Process monitor dialog](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Process-monitor-dialog)
 3. [Configuration](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Configurations)
    1. [Monitor method: audit](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/monitor-method:-auditd)
    2. [Rules](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Rules)
