@@ -3,6 +3,10 @@ Some default working options can be customized in the file _/etc/opensnitchd/def
 
 ```
 {
+  "Server": {
+      "Address": "unix:///tmp/osui.sock",
+      "LogFile": "/var/log/opensnitchd.log"
+  }, 
   "DefaultAction":     "deny",
   "DefaultDuration":   "once",
   "InterceptUnknown":   true,
@@ -10,7 +14,7 @@ Some default working options can be customized in the file _/etc/opensnitchd/def
   "LogLevel": 1
 }
 ```
-
+ * Address: Unix socket (unix:///tmp/osui.sock, the "unix:///" part is mandatory) or TCP socket (192.168.1.100:50051)
  * DefaultAction: allow | deny
  * DefaultDuration: once | always | until restart | 30s | 5m | 15m | 30m | 1h
  * InterceptUnknown: true | false
