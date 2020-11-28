@@ -68,6 +68,6 @@ Note: You can install the UI from the sources, using pip3, and it'll work in som
 - `apt remove opensnitch python3-opensnitch-ui`
   * remove `/etc/opensnitchd/` after that: `rm -rf /etc/opensnitchd/`
 
-**UI dependencies**
-
+**UI**
+- `yum remove opensnitch opensnitch-ui` or `zypper remove opensnitch opensnitch-ui`
 - `pip3 uninstall grpcio-tools unicode_slugify pyinotify`
