@@ -1,4 +1,7 @@
-[GUI crash/exception/does not show up](#GUI-crash-exception-or-does-not-show-up)
+[GUI crash/exception/does not show up](#GUI-crash-exception-or-does-not-show-up):
+* NameError: name 'unicode' is not defined
+* ModuleNotFoundError: No module named 'grpc'
+* Others...
 
 [no icons on the GUI](#no-icons-on-the-GUI)
 
@@ -17,13 +20,22 @@
 
 ***
 
-### GUI crash, exception or does not show up
+### GUI crash/exception or does not show up
 
 If you have installed it by double clicking on the pkgs, using a graphical installer, try to install it from command line:
 
 > $ sudo dpkg -i `*opensnitch*deb`; sudo apt -f install
 
 See [issue #25](https://github.com/gustavo-iniguez-goya/opensnitch/issues/25), [issue #16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) and [issue #32](https://github.com/gustavo-iniguez-goya/opensnitch/issues/32) for additional information.
+
+--
+
+You have to install `unicode_slugify` and `grpcio-tools`, usually not available in many distros. You can install them using pip:
+
+```
+pip3 install unicode_slugify
+pip3 install grpcio-tools
+```
 
 --
 
