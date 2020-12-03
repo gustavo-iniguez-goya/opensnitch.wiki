@@ -1,7 +1,7 @@
 ### Installation using DEB packages
 
 
-**tl;dr**
+**tl;dr: use the command line**
 
 > $ sudo dpkg -i opensnitch*.deb python3-opensnitch-ui*.deb; sudo apt -f install
 
@@ -12,7 +12,9 @@ This packages are provided to you in the aim of being useful and ease the instal
 ---
 
 
-The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x). Moreover, Ubuntu 20.04 python3-grpcio (version 1.16.1) differs from official 1.16.x that causes some working problems. 
+The reason for installing some dependencies using `pip` is that they are not always packaged in all distributions and all versions (`python3-grpcio` on Ubuntu is only available from >= 19.x). Moreover, Ubuntu 20.04 `python3-grpcio` (version 1.16.1) differs from official 1.16.x that causes some working problems. 
+
+**Besides, grpc packages distributed with some distributions (python3-grpcio, OpenSuse) do not work.**
 
 If you still don't want to install those pip packages, you'll need to install the following packages:
 ```
