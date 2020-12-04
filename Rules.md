@@ -33,6 +33,7 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
 | operator.operand | What element of the connection to compare, can be one of: |
 | |* `true` (will always match) |
 | |* `process.path` (the path of the executable) |
+| |*`process.id` PID|
 | |*`process.command` (full command line, including path and arguments)|
 | |*`provess.env.ENV_VAR_NAME` (use the value of an environment variable of the process given its name)
 | |*`user.id` (UID)|
