@@ -26,7 +26,7 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
 | update           | UTC date and time of the last update. |
 | name             | The name of the rule. |
 | enabled          | Use to temporarily disable and enable rules without moving their files. |
-| precedence       | true or false. Sets if a rule take precedence |
+| precedence       | true or false. Sets if a rule take precedence (>= v1.2.0)|
 | action           | Can be `deny` or `allow`. |
 | duration         | For rules persisting on disk, this value is default to `always`. |
 | operator.type    | Can be `simple`, in which case a simple `==` comparison will be performed, or `regexp` if the `data` field is a regular expression to match. |
@@ -39,6 +39,7 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
 | |*`protocol`|
 | |*`dest.ip` |
 | |*`dest.host` |
+| |*`dest.network` (>= v1.3.0)|
 | |* `dest.port`. |
 | operator.data    | The data to compare the `operand` to, can be a regular expression if `type` is `regexp`. |
 
@@ -46,11 +47,21 @@ Rules are stored as JSON files inside the `-rule-path` folder, in the simplest c
  
 By default Deny rules take precedence over the rest of the rules. If a connection match a Deny rule, opensnitch won't continue evaluating rules.
 
-Since v1.2.0, rules are sorted and checked alphabetically. You can name them this way to prioritize Deny rules, for example: 000-deny-xxx
-
-Also since v1.2.0, you can configure a rule as Important to take precedence over the rest of the rules. If you set this flag and name the rule as mentoned above, you can also prioritize Allow rules.
+Since v1.2.0, rules are sorted and checked in alphabetical order. You can name them this way to prioritize Deny rules, for example: 
+```
+000-allow-very-important-rule
+001-allow-not-so-important-rule
+001-deny-xxx
+```
+Also since v1.2.0, you can configure a rule as _Important_ ([x] Priority) to take precedence over the rest of the rules. If you set this flag and name the rule as mentoned above, you can also prioritize Allow rules.
 
 This way you can not only prioritize critical connections (like VPNs), but also gain performance.
+
+**More on rules performance**
+
+As already mentioned, the order of the rule is critical. If you prioritize Firefox the web navegation will be faster.
+
+But the type of rule also impacts the rules performance. `regexp` and `list` types are slower than `simple`, in the end, `regexp` and `list` types check multiple parameters while simple rules check just one.
 
 ---
 
