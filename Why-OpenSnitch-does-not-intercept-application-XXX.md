@@ -1,4 +1,6 @@
 **tl;dr**
+- because we don't use eBPF.
+
 - a process is opening connections too fast (nmap for example, firefox sometimes...).
 
 - the system has a high load and we're unable to find the process in time.
@@ -29,7 +31,7 @@ In order to know what process opened a particular connection (in userspace), we 
 
    3.1 Using auditd
 
-   3.2 or using Ftrace
+   3.2 or using Ftrace (kprobes)
 
    3.3 or using ProcFS
 
@@ -199,7 +201,7 @@ We listen asynchronously for PIDs which open sockets, and when a connection hits
 
 We can also accomplish it using different methods:
 
-* **auditd:**
+#### auditd
 > auditd  is the userspace component to the Linux Auditing System. It's responsible for writing audit records to the disk
 
 [Linux Auditing System](https://github.com/linux-audit/audit-kernel):
@@ -221,13 +223,36 @@ If you look close enough, you'll see that it's reporting the PID which opened th
 
 Thus, we can go directly to `/proc/<PID>`, without having to iterate over all the `/proc` entries.
 
-* **ftrace:**
+#### FTrace (kprobes)
+Another method we can use is ftrace:
 
 https://www.kernel.org/doc/html/latest/trace/ftrace.html
 
-TODO
+> Ftrace is an internal tracer designed to help out developers and designers of systems to find what is going on inside the kernel. It can be used for debugging or analyzing
 
-* **ProcFS:**
+Ftrace uses the `debugfs` file system, which is mounted at /sys/kernel/debug/. It's enabled by default, but some users disables it or some distributions do not enable it by default.
+
+For brevity shake, I'll point you to the documentation to learn more about this world.
+
+We can tell the kernel to log every new connection, socket, process, file, etc that is opened in the system as follow:
+```
+# cd /sys/kernel/debug/tracing/
+# echo 'p:m security_socket_connect' > krpobe_events
+# echo 1 > events/kprobes/m/enable
+# cat trace_pipe
+```
+
+and the output:
+```
+ Chrome_ChildIOT-14550   [000] .... 119979.685064: m: (security_socket_connect+0x0/0x50)
+ opensnitchd-3289        [006] .... 119980.096912: m: (security_socket_connect+0x0/0x50)
+
+```
+As you can see, as soon as a program opens a new connection (security_socket_connect), it's written to `trace_pipe` along with the PID and the common name of the process. We could also get the source port/IP and destination port/IP.
+
+Using this method we don't have to lookup the inode of the connection, we'd just go directly to `/proc/<PID>/` to get the path of the process.
+
+### ProcFS
 
 ***
 
