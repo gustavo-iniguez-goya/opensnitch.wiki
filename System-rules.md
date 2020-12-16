@@ -1,4 +1,4 @@
-Since v1.2.0 you can configure `iptables` rules by editing the file `/etc/opensnitchd/system-fw.json`.
+Since v1.3.0-rc.1 you can configure `iptables` rules by editing the file `/etc/opensnitchd/system-fw.json`.
 
 OpenSnitch will ensure that the rules you have configured there are not deleted from the system.
 
