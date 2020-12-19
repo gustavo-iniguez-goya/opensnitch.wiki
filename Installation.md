@@ -32,6 +32,14 @@ Select the right package for your architecture: `$(uname -m) == x86_64` -> opens
 
 ***
 
+**Errors?**
+
+- LinuxMint >= 18: see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel python3-slugify`
+- MXLinux >= 19.x: You need to install additional packages: `apt-get install python3-dev python3-wheel`
+- Pop!_OS: if you find that opensnitch is not behaving correctly (it slowdowns your system for some reason), reinstall it using the one-liner above from the command line. It seems that there're troubles installing it using the graphical installer `eddy`.
+
+***
+
 **These packages have been (briefly) tested on:**
  * Daemon (v1.0.0-rc5):
    - RedHat Enterprise >= 7.0
@@ -48,9 +56,9 @@ Select the right package for your architecture: `$(uname -m) == x86_64` -> opens
    - Ubuntu >= 16.x
    - Fedora 3x
    - OpenSuse Tumbleweed
-   - LinuxMint >= 18 (If you have troubles installing it on LinuxMint, see: [#16](https://github.com/gustavo-iniguez-goya/opensnitch/issues/16) or `apt-get install g++ python3-dev python3-wheel python3-slugify`)
-   - MX Linux: you need to install: `apt-get install python3-dev python3-wheel`
-   - Pop!_OS: if you find that opensnitch is not behaving correctly (it slowdowns your system for some reason), reinstall it using the one-liner above. It seems that there're troubles installing it using `eddy`.
+   - LinuxMint >= 18 
+   - MX Linux
+   - Pop!_OS
 
  * Window Managers:
    - Cinnamon
