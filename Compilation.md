@@ -40,7 +40,11 @@ The new `opensnitchd` service will log to `/var/log/opensnitchd.log`, save the r
 
 As of v1.0.0-rc2 version, it has been tested on Debian >= 8, Ubuntu >= 14, Fedora >= 23 and OpenSuse 15.
 
-**UI**
+
+***
+
+
+### UI
 
 **Note:** If you run into troubles installing the UI from the sources, either use the deb/rpm packages to resolve the dependencies or install the needed packages from your distribution package manager (especially pyqt5).
 
@@ -49,7 +53,9 @@ The user interface is a Python 3 software running as a `gRPC` server on a unix s
     cd ui
     sudo pip3 install -r requirements.txt
 
-If pip fails installing pyqt5, try changing the pyqt5 version in `requirements.txt` to install pyqt5==5.10 or other version that work for you.
+**Tip 1:** If pip fails installing pyqt5, try changing the pyqt5 version in `requirements.txt` to install pyqt5==5.10 or other version that work for you.
+
+**Tip 2:** On newer distros, you may need to upgrade pip (`pip3 install --upgrade --user pip`) [#305](https://github.com/evilsocket/opensnitch/issues/305)
 
 The UI is pip installable itself:
 
