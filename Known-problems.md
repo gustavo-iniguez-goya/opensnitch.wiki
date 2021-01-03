@@ -15,6 +15,7 @@
 * Error while creating queue #0: Error binding to queue: operation not permitted.
 * Error opening Queue handle: protocol not supported
 * Could not open socket to kernel: Address family not supported by protocol (IPv6)
+* Error while creating queue #0: Error unbinding existing q handler from AF_INET protocol) see [#323](https://github.com/evilsocket/opensnitch/issues/323)
 
 [Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
 
