@@ -8,7 +8,7 @@ Make sure you have a correctly configured **Go >= 1.13** environment (it also ma
 # install dependencies
 sudo apt-get install git golang libnetfilter-queue-dev libpcap-dev protobuf-compiler python3-pip pyqt5-dev-tools
 go get github.com/golang/protobuf/protoc-gen-go
-export GOPATH=~/go #you may want to change this is your GOPATH is different
+export GOPATH=~/go #you may want to change this if your Go directory is different
 export PATH=$PATH:$GOPATH/bin
 python3 -m pip install --user grpcio-tools
 # clone the repository (ignore the message about no Go files being found)
