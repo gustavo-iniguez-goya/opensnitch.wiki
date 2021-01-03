@@ -10,12 +10,12 @@
 [OpenSnitch icon doesn't show up on Gnome-Shell](#OpenSnitch-icon-does-not-show-up-on-gnome-shell)
 
 [opensnitchd/daemon does not start](#opensnitchd-does-not-start):
-* Error while creating queue #0: Error binding to queue: operation not permitted.
-* Error while enabling probe descriptor for opensnitch_exec_probe: write /sys/kernel/debug/tracing/kprobe_events: no such file or directory
-* Error while creating queue #0: Error binding to queue: operation not permitted.
-* Error opening Queue handle: protocol not supported
-* Could not open socket to kernel: Address family not supported by protocol (IPv6)
-* Error while creating queue #0: Error unbinding existing q handler from AF_INET protocol) see [#323](https://github.com/evilsocket/opensnitch/issues/323)
+* `Error while creating queue #0: Error binding to queue: operation not permitted.`
+* `Error while enabling probe descriptor for opensnitch_exec_probe: write /sys/kernel/debug/tracing/kprobe_events: no such file or directory`
+* `Error while creating queue #0: Error binding to queue: operation not permitted.`
+* `Error opening Queue handle: protocol not supported`
+* `Could not open socket to kernel: Address family not supported by protocol (IPv6)`
+* `Error while creating queue #0: Error unbinding existing q handler from AF_INET protocol` see [#323](https://github.com/evilsocket/opensnitch/issues/323). Issue not solved, if you can provide more information open a new issue please.
 
 [Kernel panic on >= 5.6.16 || kernel hardening incompatibilities](#kernel-panics)
 
