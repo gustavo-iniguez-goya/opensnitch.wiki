@@ -10,8 +10,10 @@
 4. [Compilation](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Compilation)
    1. [Cross-compilation for arm](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Cross-compilation)
    2. [Building packages with pbuilder](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Building-packages-with-pbuilder)
-5. FAQs and common errors
+5. GUI translations
+   1. [Adding, updating and installing translations](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Adding,-updating-and-installing-new-translations)
+6. FAQs and common errors
    1. [Known problems](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems)
    2. [FAQs](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs)
    3. [Why OpenSnitch does not intercept application XXX](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Why-OpenSnitch-does-not-intercept-application-XXX)
-6. [Examples OpenSnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
+7. [Examples OpenSnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
