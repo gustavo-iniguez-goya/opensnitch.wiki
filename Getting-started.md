@@ -17,7 +17,7 @@ Once you know which are the common processes, IPs and hosts that your machine is
 
 A common practice is to apply a rule of "Least privilege", i.e., block all by default and allow only those processes or connections that you want to.
 
-[Read more about rules.](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Rules)
+[Read more about rules.](Rules)
 
 
 ![](https://user-images.githubusercontent.com/2742953/85337403-b294ed80-b4e0-11ea-8c65-d8251c6af25b.png)

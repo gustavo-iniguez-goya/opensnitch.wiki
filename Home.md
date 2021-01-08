@@ -5,16 +5,16 @@ Download opensnitch from the [release](https://github.com/gustavo-iniguez-goya/o
 
 ### Documentation
 
-[How to install or compile from sources opensnitch](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Installation).
+[How to install or compile from sources opensnitch](Installation).
 
-[What can you configure and how it works.](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Configurations)
+[What can you configure and how it works.](Configurations)
 
 
-[FAQs](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/FAQs)
+[FAQs](FAQs)
 
-[Known problems](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/Known-problems)
+[Known problems](Known-problems)
 
-[Examples of opensnitch in action](https://github.com/gustavo-iniguez-goya/opensnitch/wiki/OpenSnitch-in-action)
+[Examples of opensnitch in action](OpenSnitch-in-action)
 
 **HOWTOs**
 
